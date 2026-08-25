@@ -1,0 +1,321 @@
+/* Assignment 2 — Reusable React Components demo styling */
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --transition-smooth: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rc-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  /* dark theme tokens (default) */
+  --bg: #0b0c0f;
+  --surface: #13161c;
+  --surface-2: #181c24;
+  --border: #242a36;
+  --border-strong: #39414f;
+  --heading: #f3f4f6;
+  --body-text: #9ca3af;
+  --muted: #6b7280;
+  --accent: #10b981;
+  --accent-contrast: #06281d;
+
+  background: var(--bg);
+  color: var(--body-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+.rc-app.light {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #faf8f3;
+  --border: #e2ddd2;
+  --border-strong: #c9c2b2;
+  --heading: #191b20;
+  --body-text: #4b5563;
+  --muted: #8a8f9a;
+  --accent: #0d9488;
+  --accent-contrast: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- Header ---------- */
+.react-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand-title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--heading);
+}
+.header-nav { display: flex; gap: 0.25rem; }
+.nav-link-item {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.35rem 0.7rem;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+.nav-link-item:hover { color: var(--heading); border-color: var(--border); }
+.nav-link-item.active {
+  color: var(--heading);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.theme-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--heading);
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.theme-btn:hover { border-color: var(--border-strong); }
+
+/* ---------- Main layout ---------- */
+.rc-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+.rc-intro { margin-bottom: 3.5rem; }
+.rc-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.rc-headline {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--heading);
+  line-height: 1.15;
+  margin-bottom: 0.9rem;
+}
+.rc-sub { max-width: 640px; }
+
+.rc-section { margin-bottom: 3.5rem; }
+.rc-section-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--heading);
+  border-left: 3px solid var(--accent);
+  padding-left: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.rc-note {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1.25rem;
+}
+
+/* ---------- Button component ---------- */
+.btn-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.react-btn {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: var(--transition-smooth);
+}
+.btn-medium { padding: 0.65rem 1.25rem; font-size: 0.85rem; }
+.btn-small { padding: 0.4rem 0.85rem; font-size: 0.75rem; }
+.btn-primary {
+  background: var(--heading);
+  color: var(--bg);
+  border: 1px solid var(--heading);
+}
+.btn-primary:hover { background: transparent; color: var(--heading); }
+.btn-ghost {
+  background: transparent;
+  color: var(--heading);
+  border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover { border-color: var(--heading); }
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+  border: 1px solid #dc2626;
+}
+.btn-danger:hover { background: transparent; color: #dc2626; }
+.react-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Card component ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.react-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+.react-card.clickable { cursor: pointer; }
+.react-card.clickable:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+.card-img { width: 100%; display: block; }
+.card-body { padding: 1.5rem; position: relative; }
+.card-badge {
+  position: absolute;
+  top: -0.65rem;
+  left: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+}
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 0.5rem;
+}
+.card-desc { font-size: 0.92rem; }
+.card-selected-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+/* ---------- Form component ---------- */
+.form-wrap { max-width: 480px; }
+.react-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.form-field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-field-group label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--heading);
+}
+.form-field-group input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+.form-field-group input:focus { border-color: var(--border-strong); }
+.form-submit-btn {
+  background: var(--heading);
+  color: var(--bg);
+  border: 1px solid var(--heading);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.7rem 1.25rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+.form-submit-btn:hover { background: transparent; color: var(--heading); }
+.form-success {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: var(--heading);
+  font-size: 0.88rem;
+}
+.form-success pre {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--body-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- Footer component ---------- */
+.react-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}
+.social-links { display: flex; gap: 1.25rem; }
+.social-links a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+.social-links a:hover { color: var(--heading); }

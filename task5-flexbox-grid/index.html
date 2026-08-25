@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 5: Flexbox & CSS Grid Masterclass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Task 5: Flexbox & CSS Grid Masterclass</h1>
+    <p>Comprehensive demonstration of modern layout architectures and interactive playground</p>
+  </header>
+
+  <!-- Showcase 1: CSS Grid Bento Dashboard -->
+  <section class="layout-card">
+    <div class="section-title">
+      <span>1. CSS Grid Bento Dashboard Layout</span>
+      <span class="tag-badge">CSS GRID</span>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-item span-2">
+        <h3 style="color: var(--accent-cyan);">🚀 Cryptography & P2P Mesh</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">
+          Distributed node network featuring X25519 ECDH key exchange & AES-256-GCM packet transport.
+        </p>
+      </div>
+
+      <div class="bento-item">
+        <h3>⚡ 8.39 CGPA</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">B.Tech CSE @ GNDEC</p>
+      </div>
+
+      <div class="bento-item tall">
+        <h3>🏆 Hackathon Finalist</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+          SIH 2025 National Finalist & 1st Place HACTOBER Mini-Hackathon.
+        </p>
+      </div>
+
+      <div class="bento-item span-3">
+        <h3>💻 Full-Stack Architecture</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem;">
+          Building resilient web applications with modern HTML5, CSS Flexbox/Grid, JavaScript ES6+, and React components.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase 2: Interactive Live Layout Playground -->
+  <section class="layout-card">
+    <div class="section-title">
+      <span>2. Interactive Layout Playground</span>
+      <span class="tag-badge">LIVE CSS CONTROLS</span>
+    </div>
+
+    <div class="playground-container">
+      <!-- Controls -->
+      <div class="controls-panel">
+        <div class="control-group">
+          <label for="displayMode">Display Engine:</label>
+          <select id="displayMode" class="control-select">
+            <option value="flex">Flexbox</option>
+            <option value="grid">CSS Grid</option>
+          </select>
+        </div>
+
+        <div id="flexControls" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <div class="control-group">
+            <label for="flexDirection">flex-direction:</label>
+            <select id="flexDirection" class="control-select">
+              <option value="row">row</option>
+              <option value="column">column</option>
+              <option value="row-reverse">row-reverse</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="justifyContent">justify-content:</label>
+            <select id="justifyContent" class="control-select">
+              <option value="flex-start">flex-start</option>
+              <option value="center">center</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+              <option value="flex-end">flex-end</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="alignItems">align-items:</label>
+            <select id="alignItems" class="control-select">
+              <option value="center">center</option>
+              <option value="flex-start">flex-start</option>
+              <option value="flex-end">flex-end</option>
+              <option value="stretch">stretch</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="gridControls" style="display: none; flex-direction: column; gap: 0.75rem;">
+          <div class="control-group">
+            <label for="gridColumns">grid-template-columns:</label>
+            <select id="gridColumns" class="control-select">
+              <option value="repeat(3, 1fr)">repeat(3, 1fr)</option>
+              <option value="repeat(2, 1fr)">repeat(2, 1fr)</option>
+              <option value="repeat(auto-fit, minmax(120px, 1fr))">repeat(auto-fit, minmax(120px, 1fr))</option>
+              <option value="1fr 2fr 1fr">1fr 2fr 1fr</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="gapSize">gap:</label>
+          <select id="gapSize" class="control-select">
+            <option value="1rem">1rem (16px)</option>
+            <option value="1.5rem">1.5rem (24px)</option>
+            <option value="2rem">2rem (32px)</option>
+            <option value="0.5rem">0.5rem (8px)</option>
+          </select>
+        </div>
+
+        <div class="code-snippet" id="codeSnippet"></div>
+      </div>
+
+      <!-- Live Preview -->
+      <div>
+        <div class="preview-box" id="livePreviewBox">
+          <div class="box-item">Item 1</div>
+          <div class="box-item">Item 2</div>
+          <div class="box-item">Item 3</div>
+          <div class="box-item">Item 4</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="playground.js"></script>
+</body>
+</html>

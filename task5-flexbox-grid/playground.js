@@ -1,0 +1,69 @@
+// Task 5: Interactive Flexbox & Grid Playground Engine
+document.addEventListener('DOMContentLoaded', () => {
+  const displayMode = document.getElementById('displayMode');
+  const flexDirection = document.getElementById('flexDirection');
+  const justifyContent = document.getElementById('justifyContent');
+  const alignItems = document.getElementById('alignItems');
+  const gapSize = document.getElementById('gapSize');
+
+  const flexGroup = document.getElementById('flexControls');
+  const gridGroup = document.getElementById('gridControls');
+  const gridColumns = document.getElementById('gridColumns');
+
+  const livePreviewBox = document.getElementById('livePreviewBox');
+  const codeSnippet = document.getElementById('codeSnippet');
+
+  function updatePlayground() {
+    const mode = displayMode.value;
+    const gap = gapSize.value;
+
+    if (mode === 'flex') {
+      flexGroup.style.display = 'flex';
+      gridGroup.style.display = 'none';
+
+      const dir = flexDirection.value;
+      const justify = justifyContent.value;
+      const align = alignItems.value;
+
+      livePreviewBox.style.display = 'flex';
+      livePreviewBox.style.flexDirection = dir;
+      livePreviewBox.style.justifyContent = justify;
+      livePreviewBox.style.alignItems = align;
+      livePreviewBox.style.gap = gap;
+      livePreviewBox.style.gridTemplateColumns = 'none';
+
+      codeSnippet.textContent = `.container {
+  display: flex;
+  flex-direction: ${dir};
+  justify-content: ${justify};
+  align-items: ${align};
+  gap: ${gap};
+}`;
+    } else {
+      flexGroup.style.display = 'none';
+      gridGroup.style.display = 'flex';
+
+      const cols = gridColumns.value;
+
+      livePreviewBox.style.display = 'grid';
+      livePreviewBox.style.gridTemplateColumns = cols;
+      livePreviewBox.style.gap = gap;
+
+      codeSnippet.textContent = `.container {
+  display: grid;
+  grid-template-columns: ${cols};
+  gap: ${gap};
+}`;
+    }
+  }
+
+  displayMode.addEventListener('change', updatePlayground);
+  flexDirection.addEventListener('change', updatePlayground);
+  justifyContent.addEventListener('change', updatePlayground);
+  alignItems.addEventListener('change', updatePlayground);
+  gapSize.addEventListener('change', updatePlayground);
+  gridColumns.addEventListener('change', updatePlayground);
+
+  // Initial update
+  updatePlayground();
+});

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2: Responsive Navigation Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+
+  <!-- Responsive Navigation Header -->
+  <header class="header-nav" id="mainHeader">
+    <div class="nav-container">
+      <a href="#home" class="nav-brand">
+        <div class="brand-icon">N</div>
+        <span>NexusNav</span>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation Menu -->
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="#home" class="nav-link active">Home</a>
+        </li>
+        
+        <!-- Dropdown item -->
+        <li class="nav-item has-dropdown">
+          <a href="#features" class="nav-link">
+            Features ▾
+          </a>
+          <ul class="dropdown-menu">
+            <li class="dropdown-item"><a href="#analytics">Real-time Analytics</a></li>
+            <li class="dropdown-item"><a href="#security">Zero-Trust Security</a></li>
+            <li class="dropdown-item"><a href="#cloud">Cloud Integration</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#pricing" class="nav-link">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a href="#docs" class="nav-link">Documentation</a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link">Contact</a>
+        </li>
+
+        <!-- Actions inside menu for mobile -->
+        <div class="nav-actions">
+          <button class="btn btn-secondary">Sign In</button>
+          <button class="btn btn-primary">Get Started</button>
+        </div>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Demo Content to test sticky scroll & observer -->
+  <main>
+    <section id="home" class="demo-hero">
+      <h1>Task 2: Responsive Navigation Bar</h1>
+      <p>Features dynamic elevation blur on scroll, collapsible mobile hamburger drawer, accessible aria attributes, and auto-highlighting scroll observer.</p>
+    </section>
+
+    <section id="features" class="demo-section">
+      <h2>Section 1: Core Features</h2>
+      <p style="margin-top:1rem; color: var(--text-sub);">
+        Scroll down to observe the navbar transition with background backdrop-filter blur, border state elevation, and active link indicator.
+      </p>
+    </section>
+
+    <section id="pricing" class="demo-section">
+      <h2>Section 2: Pricing Plans</h2>
+      <p style="margin-top:1rem; color: var(--text-sub);">
+        Scalable tiers designed for modern enterprise web applications.
+      </p>
+    </section>
+
+    <section id="docs" class="demo-section">
+      <h2>Section 3: Developer Documentation</h2>
+      <p style="margin-top:1rem; color: var(--text-sub);">
+        Complete REST and GraphQL API specs with sample SDKs.
+      </p>
+    </section>
+
+    <section id="contact" class="demo-section">
+      <h2>Section 4: Contact & Support</h2>
+      <p style="margin-top:1rem; color: var(--text-sub);">
+        Get in touch with our engineering team 24/7.
+      </p>
+    </section>
+  </main>
+
+  <script src="navbar.js"></script>
+</body>
+</html>

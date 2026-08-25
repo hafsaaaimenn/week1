@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 4: AuraTech E-Commerce Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ecommerce.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="shop-header">
+    <nav class="shop-nav">
+      <a href="#" class="shop-brand">
+        AURA<span class="brand-glow">TECH</span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search workstation gear, audio, wearables...">
+      </div>
+
+      <!-- Cart Button -->
+      <button class="cart-btn" id="cartBtn">
+        🛒 Cart <span class="cart-badge" id="cartCountBadge">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div>
+      <div class="hero-tag">// NEXT-GEN GEAR 2026</div>
+      <h1 class="hero-title">Engineered for Technical Excellence.</h1>
+      <p class="hero-desc">Discover precision-crafted workstation peripherals, high-fidelity audio, and wireless productivity gear.</p>
+      <a href="#products" class="btn-shop">Explore Collection &rarr;</a>
+    </div>
+    <div class="hero-img-box">
+      <div class="hero-img-placeholder">⚡</div>
+    </div>
+  </section>
+
+  <!-- Category Pills -->
+  <div class="categories-bar">
+    <button class="cat-btn active" data-cat="all">All Products</button>
+    <button class="cat-btn" data-cat="workstation">Workstation</button>
+    <button class="cat-btn" data-cat="audio">Audio</button>
+    <button class="cat-btn" data-cat="wearables">Wearables</button>
+    <button class="cat-btn" data-cat="accessories">Accessories</button>
+  </div>
+
+  <!-- Product Grid -->
+  <main class="products-section" id="products">
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- Shopping Cart Slide-Over Drawer -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Shopping Cart</h2>
+      <button class="cart-close-btn" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items-list" id="cartItemsList"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Subtotal:</span>
+        <span id="cartTotalAmount">$0.00</span>
+      </div>
+      <button class="btn-checkout" onclick="checkout()">Proceed to Checkout &rarr;</button>
+    </div>
+  </aside>
+
+  <script src="ecommerce.js"></script>
+</body>
+</html>

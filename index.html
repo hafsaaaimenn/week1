@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 1 Frontend Engineering Suite — Hafsa Aimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-grid">
+
+  <!-- Header -->
+  <header class="hub-header">
+    <nav class="hub-nav">
+      <a href="#" class="brand-logo">
+        <span>Hafsa Aimen</span>
+        <span class="brand-badge">WEEK 1 SUITE</span>
+      </a>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <button id="themeToggle" class="theme-toggle-btn">
+          <span id="themeIcon">🌙</span> <span id="themeText">Dark Mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-tag">
+        <span class="status-dot"></span> Full Stack Web Development (MERN) — Week 1 Assignments
+      </div>
+      <h1 class="hero-title">Frontend Engineering Practice Suite</h1>
+      <p class="hero-desc">
+        Comprehensive execution of Tasks 2 through 5: Responsive Navigation Architecture, JavaScript Form Validation, Modern E-Commerce Web Application, and Flexbox/CSS Grid Layout Playground.
+      </p>
+    </section>
+
+    <!-- Tasks Grid -->
+    <section class="tasks-grid" style="margin-bottom: 1.75rem;">
+
+      <!-- Assignment 1 Card -->
+      <article class="task-card">
+        <div>
+          <div class="task-num">ASSIGNMENT 01</div>
+          <h2 class="task-title">Personal Portfolio Website</h2>
+          <p class="task-desc">
+            Responsive personal portfolio built with HTML and CSS: About, Projects, Experience, Skills, Education, FAQ and Contact sections.
+          </p>
+          <div class="task-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </div>
+        <a href="portfolio/index.html" target="_blank" class="btn-launch" style="text-decoration: none;">
+          Launch Preview &rarr;
+        </a>
+      </article>
+
+      <!-- Assignment 2 Card -->
+      <article class="task-card">
+        <div>
+          <div class="task-num">ASSIGNMENT 02</div>
+          <h2 class="task-title">Reusable React Components</h2>
+          <p class="task-desc">
+            Header, Footer, Card, Button and Form components with dynamic rendering driven by props and state: theme toggle, counter, selectable cards, form success state.
+          </p>
+          <div class="task-tags">
+            <span class="tag">React</span>
+            <span class="tag">Props</span>
+            <span class="tag">State</span>
+          </div>
+        </div>
+        <a href="react-components/index.html" target="_blank" class="btn-launch" style="text-decoration: none;">
+          Launch Preview &rarr;
+        </a>
+      </article>
+
+      <!-- Mini Project Card -->
+      <article class="task-card">
+        <div>
+          <div class="task-num">MINI PROJECT</div>
+          <h2 class="task-title">React Blog UI</h2>
+          <p class="task-desc">
+            React blog layout rendering post cards from JSON data, with keyword/tag search, category filters, bookmarking via localStorage, and an article reader drawer.
+          </p>
+          <div class="task-tags">
+            <span class="tag">React</span>
+            <span class="tag">JSON Data</span>
+            <span class="tag">Search</span>
+            <span class="tag">Filter</span>
+          </div>
+        </div>
+        <a href="mini-project-react-blog/index.html" target="_blank" class="btn-launch" style="text-decoration: none;">
+          Launch Preview &rarr;
+        </a>
+      </article>
+
+    </section>
+
+    <!-- Tasks Grid -->
+    <section class="tasks-grid">
+      
+      <!-- Task 2 Card -->
+      <article class="task-card">
+        <div>
+          <div class="task-num">TASK 02</div>
+          <h2 class="task-title">Responsive Navigation Bar</h2>
+          <p class="task-desc">
+            Sticky navigation bar with mobile toggle menu, dropdown mega-menus, scroll-triggered blur/elevation, theme switcher, and active link observer.
+          </p>
+          <div class="task-tags">
+            <span class="tag">Flexbox</span>
+            <span class="tag">Mobile Drawer</span>
+            <span class="tag">Scroll Effect</span>
+            <span class="tag">A11y</span>
+          </div>
+        </div>
+        <button onclick="switchTab('task2')" class="btn-launch">
+          Launch Preview &rarr;
+        </button>
+      </article>
+
+      <!-- Task 3 Card -->
+      <article class="task-card">
+        <div>
+          <div class="task-num">TASK 03</div>
+          <h2 class="task-title">JS Form Validation</h2>
+          <p class="task-desc">
+            Real-time inline JavaScript validation script featuring regex checks for email & phone, live password strength gauge, and interactive modal dialog.
+          </p>
+          <div class="task-tags">
+            <span class="tag">JavaScript ES6+</span>
+            <span class="tag">Regex Validation</span>
+            <span class="tag">Strength Gauge</span>
+            <span class="tag">Modal UI</span>
+          </div>
+        </div>
+        <button onclick="switchTab('task3')" class="btn-launch">
+          Launch Preview &rarr;
+        </button>
+      </article>
+
+      <!-- Task 4 Card -->
+      <article class="task-card">
+        <div>
+          <div class="task-num">TASK 04</div>
+          <h2 class="task-title">E-Commerce Landing Page</h2>
+          <p class="task-desc">
+            Full-featured e-commerce web app with product grid filtering, real-time search bar, interactive shopping cart drawer, and promo code calculator.
+          </p>
+          <div class="task-tags">
+            <span class="tag">Shopping Cart</span>
+            <span class="tag">Live Search</span>
+            <span class="tag">Product Filter</span>
+            <span class="tag">Grid Layout</span>
+          </div>
+        </div>
+        <button onclick="switchTab('task4')" class="btn-launch">
+          Launch Preview &rarr;
+        </button>
+      </article>
+
+      <!-- Task 5 Card -->
+      <article class="task-card">
+        <div>
+          <div class="task-num">TASK 05</div>
+          <h2 class="task-title">Flexbox & Grid Masterclass</h2>
+          <p class="task-desc">
+            Interactive visual layout playground demonstrating Flexbox and CSS Grid patterns (Bento Box, Auto-fit Grid, Holy Grail layout) with live CSS controls.
+          </p>
+          <div class="task-tags">
+            <span class="tag">CSS Grid</span>
+            <span class="tag">Flexbox</span>
+            <span class="tag">Bento Box</span>
+            <span class="tag">Interactive Playground</span>
+          </div>
+        </div>
+        <button onclick="switchTab('task5')" class="btn-launch">
+          Launch Preview &rarr;
+        </button>
+      </article>
+
+    </section>
+
+    <!-- Live Interactive Preview Panel -->
+    <section class="preview-container" id="previewSection">
+      <div class="preview-bar">
+        <div class="preview-tabs">
+          <button class="tab-btn active" id="tab-task2" onclick="switchTab('task2')">Task 2: Responsive Navbar</button>
+          <button class="tab-btn" id="tab-task3" onclick="switchTab('task3')">Task 3: JS Form Validation</button>
+          <button class="tab-btn" id="tab-task4" onclick="switchTab('task4')">Task 4: E-Commerce App</button>
+          <button class="tab-btn" id="tab-task5" onclick="switchTab('task5')">Task 5: Flexbox & Grid</button>
+        </div>
+        <a id="openNewTabBtn" href="task2-navbar/index.html" target="_blank" style="color: var(--accent-cyan); text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+          Open Standalone Page ↗
+        </a>
+      </div>
+      <div class="frame-wrapper">
+        <iframe id="taskFrame" class="task-frame" src="task2-navbar/index.html"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Week 1 Assignments — Hafsa Aimen | GNDEC Bidar | Full Stack Development</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.body.parentElement.getAttribute('data-theme');
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.body.parentElement.setAttribute('data-theme', nextTheme);
+      themeIcon.textContent = nextTheme === 'dark' ? '🌙' : '☀️';
+      themeText.textContent = nextTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
+    });
+
+    const routes = {
+      task2: 'task2-navbar/index.html',
+      task3: 'task3-form-validation/index.html',
+      task4: 'task4-ecommerce/index.html',
+      task5: 'task5-flexbox-grid/index.html'
+    };
+
+    function switchTab(taskKey) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`tab-${taskKey}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const frame = document.getElementById('taskFrame');
+      const openBtn = document.getElementById('openNewTabBtn');
+      frame.src = routes[taskKey];
+      openBtn.href = routes[taskKey];
+
+      document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
