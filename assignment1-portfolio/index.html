@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hafsa Aimen | Computer Science & Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Hafsa Aimen, 3rd year CS & Engineering student at GNDEC Bidar specializing in Cryptography, P2P Mesh Protocols, Flutter, and Visual Web Applications.">
+  <meta name="author" content="Hafsa Aimen">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Hafsa Aimen | Computer Science & Cryptography Portfolio">
+  <meta property="og:description" content="Explore interactive P2P mesh network simulators, urban traffic optimizers, and cryptographic systems engineered by Hafsa Aimen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hafsaaimen.dev">
+  <meta property="og:image" content="https://hafsaaimen.dev/favicon.svg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Technical Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Accessibility Skip Link -->
+  <a href="#hero" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll Progress Indicator Bar -->
+  <div id="scrollProgress" class="scroll-progress-bar"></div>
+
+  <!-- Top System Status Bar -->
+  <div class="system-bar">
+    <div class="container system-bar-inner">
+      <div class="sys-badge">
+        <span class="status-dot"></span>
+        <span class="sys-text">SYSTEM STATUS: ALL SYSTEMS NOMINAL</span>
+      </div>
+      <div class="sys-info">
+        <span class="mono-dim">LOCATION: BIDAR, KARNATAKA</span>
+        <span class="sys-divider">|</span>
+        <span class="mono-dim">CGPA: 8.4/10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo">
+        <span class="logo-prefix">HA//</span>
+        <span class="logo-name">HAFSA AIMEN</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#about" class="nav-item"><span class="nav-num">01.</span> Overview</a>
+        <a href="#projects" class="nav-item"><span class="nav-num">02.</span> Projects</a>
+        <a href="#experience" class="nav-item"><span class="nav-num">03.</span> Experience</a>
+        <a href="#skills" class="nav-item"><span class="nav-num">04.</span> Skills</a>
+        <a href="#terminal" class="nav-item"><span class="nav-num">05.</span> Console</a>
+        <a href="#faq" class="nav-item"><span class="nav-num">06.</span> FAQ</a>
+        <a href="#contact" class="nav-item"><span class="nav-num">07.</span> Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Site Search Button -->
+        <button id="openSearchBtn" class="btn btn-secondary btn-sm" title="Search Site (Press /)" aria-label="Search Site">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <kbd class="font-mono" style="font-size:0.75rem; background:var(--bg-panel); border:1px solid var(--border-subtle); padding:0.1rem 0.3rem; border-radius:2px;">/</kbd>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="btn-icon" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg class="svg-icon icon-dark" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm">Collaborate</a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation menu">
+          <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="ticker-box">
+              <span class="tag-accent">3rd Year CS & Engineering Student</span>
+              <span class="ticker-items">GNDEC Bidar • CGPA: 8.4/10 • Cryptography & Full-Stack</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I'm <span class="text-highlight">Hafsa Aimen</span>.
+            </h1>
+            <h2 class="hero-subtitle-text font-mono" style="font-size: 1.25rem; color: var(--accent-primary); margin-top: -0.5rem; margin-bottom: 1rem;">
+              Computer Science & Engineering Student at GNDEC Bidar
+            </h2>
+
+            <p class="hero-description">
+              3rd-year B.Tech CSE student (CGPA: 8.4/10) at Guru Nanak Dev Engineering College, Bidar. Dedicated to low-level cryptographic protocols, zero-internet P2P mesh communication, Flutter mobile engineering, and interactive web visualizers.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary btn-lg">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                Explore Projects & Demos
+              </a>
+              <a href="#contact" class="btn btn-secondary btn-lg">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Contact Me
+              </a>
+            </div>
+
+            <!-- Metric Cards -->
+            <div class="stat-grid">
+              <div class="stat-card">
+                <div class="stat-value">8.4 <span class="stat-unit">/ 10</span></div>
+                <div class="stat-label">B.Tech CSE CGPA</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">SIH '25</div>
+                <div class="stat-label">Team Member</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">1st Place</div>
+                <div class="stat-label">Cyber Security Quiz '25</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">3+</div>
+                <div class="stat-label">Major Projects Built</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Featured Engineering Showcase Card -->
+          <div class="hero-visual">
+            <div class="hero-telemetry-header">
+              <div class="telemetry-title">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                Featured Engineering Project
+              </div>
+              <div class="badge badge-accent">FLUTTER & CRYPTO</div>
+            </div>
+
+            <div class="hero-canvas-container">
+              <canvas id="heroNodeCanvas" width="480" height="250"></canvas>
+            </div>
+
+            <div class="hero-telemetry-footer">
+              <div class="t-metric-item">
+                <span class="t-metric-label">Key Exchange</span>
+                <span class="t-metric-val">X25519 (ECDH)</span>
+              </div>
+              <div class="t-metric-item">
+                <span class="t-metric-label">Cipher Engine</span>
+                <span class="t-metric-val">AES-256-GCM</span>
+              </div>
+              <div class="t-metric-item">
+                <span class="t-metric-label">Network Protocol</span>
+                <span class="t-metric-val">Offline P2P Mesh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview / About Section (Asymmetric Editorial Grid) -->
+    <section id="about" class="section-padding section-border">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">01. OVERVIEW & FOCUS</div>
+          <h2 class="section-title">Academic Background & Core Specializations</h2>
+        </div>
+
+        <div class="about-grid-editorial">
+          <div class="about-primary-card">
+            <div class="card-icon">
+              <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Core Engineering Focus</h3>
+            <p>
+              Third-year Computer Science & Engineering student with hands-on expertise in low-level cryptographic mesh protocols, zero-internet communication framing, and responsive data visualizers. Actively seeking software engineering internships and technical research opportunities.
+            </p>
+            <p>
+              Strong background in algorithmic optimization, relational databases, operating systems, and computer networks. Dedicated to writing clean, maintainable, and battle-tested code.
+            </p>
+          </div>
+
+          <div class="about-side-stack">
+            <div class="about-side-card">
+              <h4>
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Cryptographic Mesh Protocols
+              </h4>
+              <p>
+                Architected zero-internet Flutter mesh networks utilizing X25519 key derivation, AES-256-GCM ciphers, and BLE MTU packet reassembly layers.
+              </p>
+            </div>
+
+            <div class="about-side-card">
+              <h4>
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>
+                Hackathons & Leadership
+              </h4>
+              <p>
+                Team Leader at Technovision 2K26 (Smart City & Telehealth) and SIH 2025 collaborator building personalized learning path generators.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Projects Section -->
+    <section id="projects" class="section-padding">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <div class="section-tag">02. FEATURED ENGINEERING PROJECTS</div>
+            <h2 class="section-title">Projects & Interactive Simulators</h2>
+          </div>
+          <div class="project-filters">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="crypto">Crypto & Mesh</button>
+            <button class="filter-btn" data-filter="web">Web & 3D</button>
+            <button class="filter-btn" data-filter="ai">AI & Systems</button>
+          </div>
+        </div>
+
+        <div class="projects-list">
+
+          <!-- PROJECT 1: Offline P2P Mesh Messenger -->
+          <article class="project-card" data-category="crypto">
+            <div class="project-header">
+              <div class="project-badge-row">
+                <span class="badge badge-accent">INDIVIDUAL PROJECT</span>
+                <span class="badge badge-outline">MOBILE & CRYPTO</span>
+                <span class="badge badge-green">LIVE CANVAS SIMULATOR</span>
+              </div>
+              <h3 class="project-name">Offline Peer-to-Peer Mesh Messenger</h3>
+              <p class="project-summary">
+                Engineered a zero-internet, decentralized messaging application using Flutter/Dart. Implemented end-to-end encryption (E2E) with X25519 (ECDH) key exchange, HKDF-SHA256 key derivation, and AES-256-GCM authenticated ciphers. Features multi-hop gossip mesh routing with LRU deduplication, custom 4-byte length-prefix TCP socket framing, BLE MTU chunk reassembly, SQLite local indexing, and a live custom 60 FPS radar visualizer.
+              </p>
+            </div>
+
+            <!-- Interactive P2P Canvas Widget -->
+            <div class="interactive-widget-box">
+              <div class="widget-toolbar">
+                <div class="widget-title">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4.9 19.1C1.8 16 1.8 11 4.9 7.9M7.8 16.2c-1.9-1.9-1.9-5 0-6.9M12 12h.01M16.2 7.8c1.9 1.9 1.9 5 0 6.9M19.1 4.9c3.1 3.1 3.1 8.1 0 11.2"/></svg>
+                  LIVE DEMO: P2P Gossip Mesh & Cryptographic Packet Visualizer
+                </div>
+                <div class="widget-controls">
+                  <button id="p2pAddNodeBtn" class="btn btn-xs btn-outline">+ Add Peer Node</button>
+                  <button id="p2pSendPacketBtn" class="btn btn-xs btn-primary">Transmit E2E Packet</button>
+                  <button id="p2pResetBtn" class="btn btn-xs btn-outline">Reset Mesh</button>
+                </div>
+              </div>
+
+              <div class="p2p-canvas-container">
+                <canvas id="p2pMeshCanvas" width="800" height="320"></canvas>
+              </div>
+
+              <div class="widget-log-bar">
+                <div class="log-header">LIVE CRYPTO & MESH LOG:</div>
+                <div id="p2pLogConsole" class="log-stream">
+                  <span class="log-entry">[SYSTEM] Mesh initialized with active peers. Ready for transmit...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="tech-stack-tags">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">Dart</span>
+                <span class="tech-tag">X25519 (ECDH)</span>
+                <span class="tech-tag">AES-256-GCM</span>
+                <span class="tech-tag">BLE MTU Reassembly</span>
+                <span class="tech-tag">SQLite</span>
+              </div>
+              <div class="project-action-links">
+                <a href="#p2pMeshCanvas" class="btn btn-xs btn-primary">Live Simulator</a>
+                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-xs btn-outline">View Repository</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: UrbanPulse & MedRover AI -->
+          <article class="project-card" data-category="web ai">
+            <div class="project-header">
+              <div class="project-badge-row">
+                <span class="badge badge-accent">TEAM LEADER</span>
+                <span class="badge badge-outline">TECHNOVISION 2K26</span>
+                <span class="badge badge-blue">SMART CITY & HEALTHCARE</span>
+              </div>
+              <h3 class="project-name">UrbanPulse & MedRover AI</h3>
+              <p class="project-summary">
+                Led a 4-member team in creating a smart city traffic optimizer and digital rural health ecosystem. UrbanPulse features interactive 3D geographic mesh views (Three.js), real-time traffic statistics (Chart.js), lane detection, heatmap overlays, and pothole severity analysis. MedRover AI facilitates remote medical care with patient/doctor portals, vitals tracking, medication scheduling, and diagnostic chatbot features.
+              </p>
+            </div>
+
+            <!-- Interactive UrbanPulse Traffic & Vitals Widget -->
+            <div class="interactive-widget-box">
+              <div class="widget-toolbar">
+                <div class="widget-title">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  LIVE DEMO: UrbanPulse Traffic Flow & MedRover Vitals Simulator
+                </div>
+                <div class="widget-controls">
+                  <button id="simTrafficNormal" class="btn btn-xs btn-outline active">Normal Flow</button>
+                  <button id="simTrafficCongested" class="btn btn-xs btn-outline">Heavy Traffic</button>
+                  <button id="simEmergencyAlert" class="btn btn-xs btn-amber">Emergency Dispatch</button>
+                </div>
+              </div>
+
+              <div class="urbanpulse-grid">
+                <div class="canvas-sub-box">
+                  <div class="sub-box-title">Traffic Density Canvas Simulation</div>
+                  <canvas id="trafficCanvas" width="450" height="200"></canvas>
+                </div>
+
+                <div class="sub-metrics-panel">
+                  <div class="sub-box-title">MedRover Telehealth Telemetry</div>
+                  <div class="metric-row">
+                    <span class="m-label">Simulated Patient Heart Rate</span>
+                    <span id="metricHR" class="m-value font-mono">74 BPM</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="m-label">Blood Oxygen (SpO2)</span>
+                    <span id="metricSpO2" class="m-value font-mono">98%</span>
+                  </div>
+                  <div class="metric-row">
+                    <span class="m-label">Traffic Optimizer State</span>
+                    <span id="metricTrafficState" class="m-value font-mono text-emerald">OPTIMAL</span>
+                  </div>
+                  <div class="donor-lookup-box">
+                    <input type="text" id="donorBloodSearch" placeholder="Type blood group (e.g. O+, A-)..." class="tech-input">
+                    <button id="searchDonorBtn" class="btn btn-xs btn-primary">Find Match</button>
+                  </div>
+                  <div id="donorResult" class="donor-result-text">Ready to match emergency donors.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="tech-stack-tags">
+                <span class="tech-tag">HTML5/CSS3</span>
+                <span class="tech-tag">JavaScript ES6+</span>
+                <span class="tech-tag">Three.js</span>
+                <span class="tech-tag">GSAP</span>
+                <span class="tech-tag">Chart.js</span>
+                <span class="tech-tag">Netlify</span>
+              </div>
+              <div class="project-action-links">
+                <a href="https://urbanpulse-medrover.netlify.app" target="_blank" rel="noopener" class="btn btn-xs btn-primary">Live Netlify Demo</a>
+                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-xs btn-outline">Source Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: HydroGuard Sentinel -->
+          <article class="project-card" data-category="web ai">
+            <div class="project-header">
+              <div class="project-badge-row">
+                <span class="badge badge-accent">INDIVIDUAL PROJECT</span>
+                <span class="badge badge-outline">GEO-MONITORING</span>
+                <span class="badge badge-amber">HAZARD PREDICTION</span>
+              </div>
+              <h3 class="project-name">HydroGuard Sentinel</h3>
+              <p class="project-summary">
+                Designed and built an early warning system dashboard prototype to monitor and predict cloud bursts, GLOF/LLOF hazards, and debris flows for Himalayan hydropower projects. Integrates interactive geo-monitoring maps, dynamic Regional Hazard Index (RHI) score tracking, sensor diagnostics, and response checklists.
+              </p>
+            </div>
+
+            <!-- HydroGuard Interactive RHI Calculator -->
+            <div class="interactive-widget-box">
+              <div class="widget-toolbar">
+                <div class="widget-title">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                  LIVE DEMO: Regional Hazard Index (RHI) Dynamic Calculator
+                </div>
+              </div>
+
+              <div class="rhi-calculator-grid">
+                <div class="rhi-inputs">
+                  <div class="slider-group">
+                    <div class="slider-header">
+                      <label for="rainSlider">Rainfall Intensity (mm/hr)</label>
+                      <span id="rainVal" class="slider-val">45 mm/h</span>
+                    </div>
+                    <input type="range" id="rainSlider" min="0" max="150" value="45" class="tech-range">
+                  </div>
+
+                  <div class="slider-group">
+                    <div class="slider-header">
+                      <label for="debrisSlider">Debris Flow Velocity (m/s)</label>
+                      <span id="debrisVal" class="slider-val">2.5 m/s</span>
+                    </div>
+                    <input type="range" id="debrisSlider" min="0" max="15" step="0.1" value="2.5" class="tech-range">
+                  </div>
+
+                  <div class="slider-group">
+                    <div class="slider-header">
+                      <label for="tempSlider">Glacial Melt Index (°C Anomaly)</label>
+                      <span id="tempVal" class="slider-val">+1.8 °C</span>
+                    </div>
+                    <input type="range" id="tempSlider" min="0" max="10" step="0.1" value="1.8" class="tech-range">
+                  </div>
+                </div>
+
+                <div class="rhi-output-panel">
+                  <div class="rhi-score-label">CALCULATED REGIONAL HAZARD INDEX (RHI)</div>
+                  <div id="rhiDisplayScore" class="rhi-score-number">42</div>
+                  <div id="rhiAlertBadge" class="rhi-alert-badge alert-moderate">MODERATE RISK — MONITOR SENSORS</div>
+                  <p id="rhiDescription" class="rhi-desc-text">
+                    Current weather and sensor metrics indicate normal mountain drainage. Automatic warnings trigger above RHI 70.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <div class="tech-stack-tags">
+                <span class="tech-tag">HTML5/CSS3</span>
+                <span class="tech-tag">JavaScript ES6+</span>
+                <span class="tech-tag">Leaflet.js</span>
+                <span class="tech-tag">Canvas API</span>
+                <span class="tech-tag">LocalStorage</span>
+              </div>
+              <div class="project-action-links">
+                <a href="https://hydroguard-sentinel.netlify.app" target="_blank" rel="noopener" class="btn btn-xs btn-primary">Live Dashboard</a>
+                <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-xs btn-outline">Source Code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Hackathons Section -->
+    <section id="experience" class="section-padding section-border">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">03. EXPERIENCE & HACKATHONS</div>
+          <h2 class="section-title">Leadership & Competitive Engineering</h2>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M12 15l-2 5l9-11h-7l2-5l-9 11h7z"/></svg>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-date">APRIL 2026</span>
+                <span class="badge badge-accent">TEAM LEADER</span>
+              </div>
+              <h3 class="timeline-title">Technovision 2K26 Project Exhibition</h3>
+              <div class="timeline-org">ISTE Students Chapter, Guru Nanak Dev Engineering College, Bidar</div>
+              <ul class="timeline-bullets">
+                <li>Led a 4-member team at the technical symposium to exhibit and pitch the combined Smart City (UrbanPulse) & Rural Healthcare (MedRover AI) system.</li>
+                <li>Demonstrated live 3D urban mesh models, real-time traffic statistics, and remote telehealth diagnostic systems to evaluator panels.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-date">2025</span>
+                <span class="badge badge-blue">HACKATHON</span>
+              </div>
+              <h3 class="timeline-title">Smart India Hackathon (SIH) 2025</h3>
+              <div class="timeline-org">AI-Powered Personalized Learning Path Generator</div>
+              <ul class="timeline-bullets">
+                <li>Collaborated in a team to conceptualize and build an AI-Powered Personalized Learning Path Generator.</li>
+                <li>Co-designed user workflows and learning roadmaps tailored to individual student needs and learning pace.</li>
+                <li>Demonstrated a functional prototype under hackathon deadlines to evaluation panels.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-date">NOV 2025</span>
+                <span class="badge badge-green">1ST PLACE WINNER</span>
+              </div>
+              <h3 class="timeline-title">Cyber Security Quiz & Mini Hackathon (HACTOBER 2025)</h3>
+              <div class="timeline-org">Dept. of CSE-ICB, Guru Nanak Dev Engineering College, Bidar</div>
+              <ul class="timeline-bullets">
+                <li>Secured <strong>1st Place</strong> in the Cyber Security Quiz competition during departmental awareness week.</li>
+                <li>Engaged in rapid security-focused problem solving and technical encryption challenges.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">04. TECHNICAL SKILLS MATRIX</div>
+          <h2 class="section-title">Languages, Protocols & Frameworks</h2>
+        </div>
+
+        <div class="skills-grid">
+          
+          <div class="skills-category">
+            <div class="category-header">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <h3>Languages</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">C</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">JavaScript ES6+</span>
+              <span class="skill-pill">Dart</span>
+              <span class="skill-pill">HTML5/CSS3</span>
+              <span class="skill-pill">SQL</span>
+            </div>
+          </div>
+
+          <div class="skills-category">
+            <div class="category-header">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <h3>Frameworks & Libs</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Flutter</span>
+              <span class="skill-pill">Flutter BLoC</span>
+              <span class="skill-pill">Three.js</span>
+              <span class="skill-pill">GSAP</span>
+              <span class="skill-pill">Chart.js</span>
+              <span class="skill-pill">Leaflet.js</span>
+              <span class="skill-pill">Canvas API</span>
+            </div>
+          </div>
+
+          <div class="skills-category">
+            <div class="category-header">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <h3>Cryptography & Networking</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">X25519 (ECDH)</span>
+              <span class="skill-pill">AES-256-GCM</span>
+              <span class="skill-pill">HKDF-SHA256</span>
+              <span class="skill-pill">P2P Mesh Routing</span>
+              <span class="skill-pill">BLE MTU Reassembly</span>
+              <span class="skill-pill">TCP Socket Framing</span>
+            </div>
+          </div>
+
+          <div class="skills-category">
+            <div class="category-header">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+              <h3>Tools & Infrastructure</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Git</span>
+              <span class="skill-pill">GitHub</span>
+              <span class="skill-pill">VS Code</span>
+              <span class="skill-pill">Flutter Secure Storage</span>
+              <span class="skill-pill">Netlify</span>
+              <span class="skill-pill">LocalStorage</span>
+            </div>
+          </div>
+
+          <div class="skills-category">
+            <div class="category-header">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+              <h3>CS Fundamentals</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">DSA</span>
+              <span class="skill-pill">DBMS</span>
+              <span class="skill-pill">Operating Systems</span>
+              <span class="skill-pill">Computer Networks</span>
+              <span class="skill-pill">OOP</span>
+            </div>
+          </div>
+
+          <div class="skills-category">
+            <div class="category-header">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              <h3>Soft Skills</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Problem Solving</span>
+              <span class="skill-pill">Team Leadership</span>
+              <span class="skill-pill">Technical Writing</span>
+              <span class="skill-pill">Adaptability</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Console Section -->
+    <section id="terminal" class="section-padding section-border bg-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">05. INTERACTIVE DEVELOPER CONSOLE</div>
+          <h2 class="section-title">Command Line Interface</h2>
+          <p class="section-subtitle">Execute system commands or click triggers to inspect system specs.</p>
+        </div>
+
+        <div class="terminal-container">
+          <div class="terminal-bar">
+            <div class="terminal-buttons">
+              <span class="term-btn term-close"></span>
+              <span class="term-btn term-min"></span>
+              <span class="term-btn term-max"></span>
+            </div>
+            <div class="terminal-title">hafsa@portfolio-shell:~ (bash)</div>
+            <div class="terminal-quick-cmds">
+              <button class="quick-cmd-btn" data-cmd="help">help</button>
+              <button class="quick-cmd-btn" data-cmd="cat objective.txt">cat objective</button>
+              <button class="quick-cmd-btn" data-cmd="mesh-test">mesh-test</button>
+              <button class="quick-cmd-btn" data-cmd="education">education</button>
+              <button class="quick-cmd-btn" data-cmd="clear">clear</button>
+            </div>
+          </div>
+
+          <div class="terminal-window" id="terminalOutput">
+            <div class="term-line">Welcome to Hafsa Aimen's Interactive Developer Console v2.0.</div>
+            <div class="term-line">Type <span class="term-hl">'help'</span> to view available system commands.</div>
+            <div class="term-line">&nbsp;</div>
+          </div>
+
+          <div class="terminal-input-row">
+            <span class="term-prompt">hafsa@gndec:~$</span>
+            <input type="text" id="terminalInput" class="term-input-field" placeholder="Type command (e.g. help, mesh-test, education)..." autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Expandable Accordion FAQ Section -->
+    <section id="faq" class="section-padding section-border">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">06. FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="section-title">Technical Specifications & Details</h2>
+        </div>
+
+        <div class="faq-accordion">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What cryptographic primitives are used in the P2P Mesh Messenger?</span>
+              <svg class="svg-icon faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+              The messenger uses X25519 Elliptic Curve Diffie-Hellman (ECDH) key exchange to derive shared secrets, HKDF-SHA256 key derivation to split cipher keys, and authenticated AES-256-GCM symmetric encryption for message payloads.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How does the zero-internet gossip routing avoid duplicate broadcast packets?</span>
+              <svg class="svg-icon faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+              Every packet carries a unique SHA-256 header hash. Nodes maintain a sliding LRU (Least Recently Used) cache table of recent message hashes to immediately drop duplicate broadcast requests without re-transmitting over BLE/TCP sockets.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Are you available for software engineering internships and collaborations?</span>
+              <svg class="svg-icon faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+              Yes, I am actively seeking software engineering internships, research project collaborations, and full-stack development roles.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What tech stack was utilized for UrbanPulse & MedRover AI?</span>
+              <svg class="svg-icon faq-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+              Built using standard ES6+ JavaScript, HTML5 Canvas API, Three.js for 3D urban models, GSAP for smooth timeline animations, Chart.js for traffic metrics, and deployed on Netlify.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section id="education" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">ACADEMICS</div>
+          <h2 class="section-title">Education & Milestones</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div class="edu-years">2024 - PRESENT</div>
+            <h3 class="edu-degree">B.Tech in Computer Science & Engineering</h3>
+            <div class="edu-inst">Guru Nanak Dev Engineering College, Bidar</div>
+            <div class="edu-sub">Affiliated to Visvesvaraya Technological University (VTU)</div>
+            <div class="edu-score">CGPA: <strong>8.4 / 10</strong></div>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-years">2023</div>
+            <h3 class="edu-degree">Class XII (Senior Secondary)</h3>
+            <div class="edu-inst">Board of Senior Secondary Education</div>
+            <div class="edu-score">JEE Mains 2023: <strong>92.29 Percentile</strong></div>
+          </div>
+
+          <div class="edu-card">
+            <div class="edu-years">2021</div>
+            <h3 class="edu-degree">Class X (Secondary School)</h3>
+            <div class="edu-inst">Board of Secondary Education</div>
+            <div class="edu-score">Score: <strong>95.84%</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding section-border bg-subtle">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-header">
+            <div class="section-tag">07. CONTACT & COLLABORATION</div>
+            <h2 class="contact-title">Let's Connect & Build Together.</h2>
+            <p class="contact-desc">
+              Currently seeking software engineering internships, cryptographic research opportunities, and web project collaborations.
+            </p>
+          </div>
+
+          <div class="contact-split-grid">
+            <!-- Left Info Column -->
+            <div class="contact-actions-grid-stacked">
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                </div>
+                <div class="contact-info">
+                  <div class="c-label">Direct Email</div>
+                  <div class="c-value font-mono">hafsa01001000@gmail.com</div>
+                </div>
+                <button id="copyEmailBtn" class="btn btn-sm btn-outline">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+                  Copy Email
+                </button>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                </div>
+                <div class="contact-info">
+                  <div class="c-label">LinkedIn Profile</div>
+                  <div class="c-value">Connect on LinkedIn</div>
+                </div>
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Open Profile</a>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-icon">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                </div>
+                <div class="contact-info">
+                  <div class="c-label">Curriculum Vitae</div>
+                  <div class="c-value">Resume_Hafsa_Aimen.pdf</div>
+                </div>
+                <a href="Resume_Hafsa_Aimen.pdf" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">Download PDF</a>
+              </div>
+            </div>
+
+            <!-- Right Message Form Column -->
+            <div class="contact-form-card">
+              <h3 class="form-title">Send Direct Message</h3>
+              <form id="mainContactForm" name="main-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-main-form" novalidate>
+                <input type="hidden" name="form-name" value="main-contact">
+                <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+                <div class="form-group">
+                  <label for="mainName" class="form-label">Your Name <span class="req">*</span></label>
+                  <input type="text" id="mainName" name="name" class="tech-input" placeholder="e.g. Alex Johnson" required>
+                  <div id="mainNameError" class="field-error-msg" style="display:none;"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="mainEmail" class="form-label">Email Address <span class="req">*</span></label>
+                  <input type="email" id="mainEmail" name="email" class="tech-input" placeholder="e.g. alex@company.com" required>
+                  <div id="mainEmailError" class="field-error-msg" style="display:none;"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="mainMessage" class="form-label">Your Message <span class="req">*</span></label>
+                  <textarea id="mainMessage" name="message" class="tech-input form-textarea" rows="4" placeholder="Describe your inquiry or collaboration proposal..." required></textarea>
+                  <div id="mainMessageError" class="field-error-msg" style="display:none;"></div>
+                </div>
+
+                <div id="mainSuccessBanner" class="form-success-banner" style="display:none;">
+                  Message sent successfully! Thank you for reaching out.
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-md" style="margin-top:0.5rem; width:100%;">
+                  Send Message
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container footer-inner">
+      <div class="footer-left font-mono">
+        © 2026 Hafsa Aimen | Built with HTML5, CSS3 & ES6+ JavaScript. Last updated: August 2026
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html" class="sys-link">Privacy Policy</a>
+        <span class="sys-divider">|</span>
+        <a href="terms.html" class="sys-link">Terms of Service</a>
+        <span class="sys-divider">|</span>
+        <a href="sitemap.xml" class="sys-link">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Contact Modal -->
+  <div id="quickContactModal" class="modal-backdrop">
+    <div class="modal-box contact-modal-box">
+      <div class="modal-header-row">
+        <h3 class="modal-title">Quick Contact — Hafsa Aimen</h3>
+        <button id="closeQuickContactBtn" class="btn btn-xs btn-outline">ESC</button>
+      </div>
+      <p class="modal-desc">Send a direct message or copy contact details for internship/project collaboration.</p>
+
+      <form id="quickContactForm" name="quick-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-modal-form" novalidate>
+        <input type="hidden" name="form-name" value="quick-contact">
+        <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+        <div class="form-group">
+          <label for="qcName" class="form-label">Your Name <span class="req">*</span></label>
+          <input type="text" id="qcName" name="name" class="tech-input" placeholder="e.g. Alex Johnson" required>
+          <div id="qcNameError" class="field-error-msg" style="display:none;"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="qcEmail" class="form-label">Email Address <span class="req">*</span></label>
+          <input type="email" id="qcEmail" name="email" class="tech-input" placeholder="e.g. alex@example.com" required>
+          <div id="qcEmailError" class="field-error-msg" style="display:none;"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="qcMessage" class="form-label">Message <span class="req">*</span></label>
+          <textarea id="qcMessage" name="message" class="tech-input form-textarea" rows="3" placeholder="Write your message here..." required></textarea>
+          <div id="qcMessageError" class="field-error-msg" style="display:none;"></div>
+        </div>
+
+        <div id="qcSuccessBanner" class="form-success-banner" style="display:none;">
+          Message sent successfully! Hafsa will get back to you shortly.
+        </div>
+
+        <div class="modal-actions" style="margin-top:1rem; justify-content: space-between;">
+          <button type="button" id="modalCopyEmailBtn" class="btn btn-sm btn-outline">Copy Email</button>
+          <button type="submit" id="qcSubmitBtn" class="btn btn-sm btn-primary">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Site Search Modal -->
+  <div id="searchModal" class="search-backdrop">
+    <div class="search-modal-box">
+      <div class="search-input-wrapper">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" id="searchInput" class="search-input-field" placeholder="Search projects, skills, tech (e.g. Flutter, X25519, Three.js)..." autocomplete="off">
+        <button id="closeSearchBtn" class="btn btn-xs btn-outline">ESC</button>
+      </div>
+      <div id="searchResults" class="search-results-list">
+        <div class="search-result-item">
+          <div class="search-result-cat">TIP</div>
+          <div class="search-result-title">Type a keyword above to search through projects, skills, and sections.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle" class="modal-title">Confirm Action</h3>
+      <p id="confirmModalDesc" class="modal-desc">Are you sure you want to proceed with resetting this state?</p>
+      <div class="modal-actions">
+        <button id="cancelConfirmBtn" class="btn btn-sm btn-secondary">Cancel</button>
+        <button id="acceptConfirmBtn" class="btn btn-sm btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Bar -->
+  <div id="toastNotif" class="toast-notification"></div>
+
+  <!-- Simple Cookie Consent Banner -->
+  <div id="cookieBanner" class="cookie-banner">
+    <div class="cookie-banner-inner">
+      <span>This portfolio uses browser local storage to preserve theme preferences and consent choices. No tracking cookies are used.</span>
+      <button id="acceptCookieBtn" class="btn btn-xs btn-primary">Accept & Continue</button>
+    </div>
+  </div>
+
+  <!-- Floating Action Buttons -->
+  <a href="#hero" id="backToTopBtn" class="btn btn-icon back-to-top-btn" title="Back to top">
+    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <button id="floatingQuickContactBtn" class="btn btn-primary btn-sm floating-contact-btn" title="Open Quick Contact Modal">
+    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Quick Contact
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>

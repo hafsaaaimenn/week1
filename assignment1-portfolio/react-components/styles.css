@@ -1,0 +1,140 @@
+/* Styles for React Component Library — Anti-Vibecode Technical Theme */
+
+.react-header {
+  background-color: #12161f;
+  border-bottom: 1px solid #212836;
+  padding: 1rem 0;
+  color: #f0f4f8;
+}
+
+.header-container, .footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-brand {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4fa6ed;
+  text-decoration: none;
+}
+
+.header-nav { display: flex; gap: 1.5rem; }
+.header-nav-link { color: #8b98a5; text-decoration: none; font-size: 0.85rem; font-family: 'IBM Plex Mono', monospace; }
+.header-nav-link:hover { color: #f0f4f8; }
+
+/* Crisp Technical Buttons */
+.react-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.75rem; }
+.btn-md { padding: 0.55rem 1.1rem; font-size: 0.85rem; }
+.btn-lg { padding: 0.75rem 1.5rem; font-size: 0.9rem; }
+
+.btn-primary { background: #4fa6ed; color: #0d1117; border-color: #4fa6ed; }
+.btn-secondary { background: #161b26; color: #f0f4f8; border-color: #323d52; }
+.btn-outline { background: transparent; color: #f0f4f8; border-color: #323d52; }
+.btn-danger { background: #f85149; color: #fff; border-color: #f85149; }
+
+.btn-showcase { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+
+/* Cards (No lift/scale animations, crisp border hover) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.react-card {
+  background: #12161f;
+  border: 1px solid #323d52;
+  border-radius: 4px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.15s ease;
+}
+.react-card:hover {
+  border-color: #388bfd;
+}
+
+.card-category-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: #4fa6ed;
+  background: rgba(79, 166, 237, 0.12);
+  padding: 0.2rem 0.5rem;
+  border-radius: 0px;
+}
+
+.card-title { margin: 0.75rem 0 0.4rem; font-size: 1.15rem; color: #f0f4f8; font-weight: 700; }
+.card-subtitle { font-size: 0.75rem; color: #8b98a5; font-family: 'IBM Plex Mono', monospace; }
+.card-description { color: #8b98a5; font-size: 0.9rem; margin-bottom: 1.25rem; }
+
+/* Form */
+.react-form {
+  background: #12161f;
+  border: 1px solid #323d52;
+  border-radius: 4px;
+  padding: 2rem;
+  max-width: 600px;
+}
+
+.form-title { font-size: 1.25rem; margin-bottom: 1.25rem; color: #f0f4f8; font-weight: 700; }
+.form-group { margin-bottom: 1.2rem; }
+.form-label { display: block; font-size: 0.85rem; color: #8b98a5; margin-bottom: 0.4rem; }
+.req { color: #f85149; }
+
+.form-input {
+  width: 100%;
+  background: #0a0d12;
+  border: 1px solid #323d52;
+  color: #f0f4f8;
+  padding: 0.6rem 0.8rem;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #4fa6ed;
+}
+
+.form-textarea { resize: vertical; }
+
+.form-success-msg {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: rgba(45, 164, 78, 0.12);
+  border: 1px solid #2da44e;
+  color: #2da44e;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Footer */
+.react-footer {
+  background: #0a0d12;
+  border-top: 1px solid #212836;
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: #8b98a5;
+}
+
+.footer-links { display: flex; gap: 1rem; }
+.footer-link, .back-top-link { color: #4fa6ed; text-decoration: none; font-family: 'IBM Plex Mono', monospace; }
