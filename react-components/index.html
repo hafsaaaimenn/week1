@@ -17,19 +17,244 @@
 <body>
 
   <!--
-    Script order matters:
-    1. React + ReactDOM + Babel (above)
-    2. Component definitions (any order among themselves)
-    3. App.jsx LAST — it references the components at render time
+    All components are inlined below in a single script block so that
+    the page works when opened directly via file:// (Babel Standalone
+    cannot fetch external .jsx files over the file:// protocol due to
+    browser CORS restrictions).
   -->
   <div id="root"></div>
 
-  <script type="text/babel" src="Header.jsx"></script>
-  <script type="text/babel" src="Button.jsx"></script>
-  <script type="text/babel" src="Card.jsx"></script>
-  <script type="text/babel" src="Form.jsx"></script>
-  <script type="text/babel" src="Footer.jsx"></script>
-  <script type="text/babel" src="App.jsx"></script>
+  <script type="text/babel">
+    const { useState } = React;
+
+    // ─── Header Component ───
+    function Header({ title = 'Portfolio Hub', navLinks = [], theme = 'dark', onToggleTheme }) {
+      return (
+        <header className={`react-header ${theme}`}>
+          <div className="header-container">
+            <h1 className="brand-title">{title}</h1>
+            <nav className="header-nav">
+              {navLinks.map((link, idx) => (
+                <a
+                  key={idx}
+                  href={link.href}
+                  className={`nav-link-item ${link.active ? 'active' : ''}`}
+                  onClick={e => {
+                    if (link.onClick) { e.preventDefault(); link.onClick(); }
+                  }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            {onToggleTheme && (
+              <button className="theme-btn" onClick={onToggleTheme}>
+                {theme === 'dark' ? 'Light' : 'Dark'}
+              </button>
+            )}
+          </div>
+        </header>
+      );
+    }
+
+    // ─── Button Component ───
+    function Button({ children, variant = 'primary', size = 'medium', onClick, disabled = false, type = 'button' }) {
+      return (
+        <button
+          type={type}
+          className={`react-btn btn-${variant} btn-${size}`}
+          onClick={onClick}
+          disabled={disabled}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    // ─── Card Component ───
+    function Card({ title, description, badge, image, children, onClick }) {
+      return (
+        <div className={`react-card ${onClick ? 'clickable' : ''}`} onClick={onClick}>
+          {badge && <span className="card-badge">{badge}</span>}
+          {image && <img src={image} alt={title} className="card-img" />}
+          <div className="card-body">
+            {title && <h3 className="card-title">{title}</h3>}
+            {description && <p className="card-desc">{description}</p>}
+            {children}
+          </div>
+        </div>
+      );
+    }
+
+    // ─── Form Component ───
+    function Form({ fields = [], onSubmit, submitText = 'Submit' }) {
+      const [formData, setFormData] = useState({});
+      const [submittedData, setSubmittedData] = useState(null);
+
+      const handleChange = (e) => {
+        setFormData({
+          ...formData,
+          [e.target.name]: e.target.value
+        });
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        setSubmittedData(formData);
+        if (onSubmit) onSubmit(formData);
+      };
+
+      return (
+        <form className="react-form" onSubmit={handleSubmit}>
+          {fields.map((field) => (
+            <div key={field.name} className="form-field-group">
+              <label htmlFor={field.name}>{field.label}</label>
+              <input
+                id={field.name}
+                name={field.name}
+                type={field.type || 'text'}
+                placeholder={field.placeholder || ''}
+                value={formData[field.name] || ''}
+                onChange={handleChange}
+                required={field.required}
+              />
+            </div>
+          ))}
+          <button type="submit" className="form-submit-btn">
+            {submitText}
+          </button>
+
+          {submittedData && (
+            <div className="form-success">
+              <strong>Submitted successfully.</strong>
+              <pre>{JSON.stringify(submittedData, null, 2)}</pre>
+            </div>
+          )}
+        </form>
+      );
+    }
+
+    // ─── Footer Component ───
+    function Footer({ copyrightText = '© 2026 Hafsa Aimen. All rights reserved.', socialLinks = [] }) {
+      return (
+        <footer className="react-footer">
+          <div className="footer-content">
+            <p>{copyrightText}</p>
+            <div className="social-links">
+              {socialLinks.map((item, index) => (
+                <a key={index} href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    // ─── App Component ───
+    function App() {
+      const [theme, setTheme] = useState('dark');
+      const [activeSection, setActiveSection] = useState('Buttons');
+      const [count, setCount] = useState(0);
+      const [selectedCardId, setSelectedCardId] = useState(null);
+
+      const navLinks = [
+        { label: 'Buttons', href: '#buttons', onClick: () => setActiveSection('Buttons'), active: activeSection === 'Buttons' },
+        { label: 'Cards', href: '#cards', onClick: () => setActiveSection('Cards'), active: activeSection === 'Cards' },
+        { label: 'Form', href: '#form', onClick: () => setActiveSection('Form'), active: activeSection === 'Form' }
+      ];
+
+      const sampleCards = [
+        { id: 1, badge: 'STATE', title: 'Controlled Card', description: 'Click any card. The App component tracks which one is selected using useState and passes it down through props.' },
+        { id: 2, badge: 'PROPS', title: 'Reusable Shell', description: 'This Card accepts title, description, badge, image and children props. Same component, different data.' },
+        { id: 3, badge: 'LISTS', title: 'Rendered from an Array', description: 'All three cards are generated by mapping over a plain array of objects with Array.map().' }
+      ];
+
+      return (
+        <div className={`rc-app ${theme}`}>
+          <Header
+            title="Assignment 2 — Component Playground"
+            navLinks={navLinks}
+            theme={theme}
+            onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          />
+
+          <main className="rc-main">
+            <section className="rc-intro">
+              <p className="rc-kicker">5 reusable components · rendered dynamically via props &amp; state</p>
+              <h2 className="rc-headline">Header, Button, Card, Form, Footer</h2>
+              <p className="rc-sub">
+                Every section below is driven by React state. Toggle the theme, click cards,
+                press buttons, submit the form.
+              </p>
+            </section>
+
+            <section id="buttons" className="rc-section">
+              <h3 className="rc-section-label">01 · Button + State</h3>
+              <div className="btn-showcase">
+                <Button variant="primary" onClick={() => setCount(count + 1)}>Count: {count}</Button>
+                <Button variant="ghost" onClick={() => setCount(0)}>Reset</Button>
+                <Button variant="danger" size="small">Danger</Button>
+                <Button disabled>Disabled</Button>
+              </div>
+              <p className="rc-note">
+                One Button component, four configurations. The counter lives in App state;
+                each click re-renders the label through props.
+              </p>
+            </section>
+
+            <section id="cards" className="rc-section">
+              <h3 className="rc-section-label">02 · Card Grid (click to select)</h3>
+              <div className="card-grid">
+                {sampleCards.map(card => (
+                  <Card
+                    key={card.id}
+                    badge={card.badge}
+                    title={card.title}
+                    description={card.description}
+                    onClick={() => setSelectedCardId(card.id === selectedCardId ? null : card.id)}
+                  >
+                    {selectedCardId === card.id && (
+                      <p className="card-selected-note">Selected — state id #{card.id}</p>
+                    )}
+                  </Card>
+                ))}
+              </div>
+              {selectedCardId !== null && (
+                <p className="rc-note">App currently holds selected card #{selectedCardId} in state.</p>
+              )}
+            </section>
+
+            <section id="form" className="rc-section">
+              <h3 className="rc-section-label">03 · Form + Success State</h3>
+              <div className="form-wrap">
+                <Form
+                  submitText="Send it"
+                  onSubmit={data => console.log('Form submitted:', data)}
+                  fields={[
+                    { name: 'fullName', label: 'Full Name', placeholder: 'Ada Lovelace', required: true },
+                    { name: 'email', label: 'Email', type: 'email', placeholder: 'ada@example.com', required: true },
+                    { name: 'role', label: 'Favourite Role', placeholder: 'Frontend, Backend, Full Stack...' }
+                  ]}
+                />
+              </div>
+            </section>
+          </main>
+
+          <Footer
+            socialLinks={[
+              { name: 'GitHub', url: 'https://github.com/' },
+              { name: 'LinkedIn', url: 'https://linkedin.com/' }
+            ]}
+          />
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+
 <style>.hub-back{position:fixed;bottom:18px;right:18px;z-index:99999;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;text-decoration:none;color:#f3f4f6;background:#111318e6;border:1px solid #39414f;padding:.55rem 1rem;border-radius:999px;transition:border-color .2s}.hub-back:hover{border-color:#10b981}</style>
 <a class="hub-back" href="../index.html">&#8592; Week 1 Hub</a>
 

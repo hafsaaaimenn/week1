@@ -1,5 +1,29 @@
 // Task 3: JavaScript Form Validation Engine
+function updateThemeUI(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const themeIcon = document.getElementById('themeIcon');
+  const themeText = document.getElementById('themeText');
+  if (themeIcon) themeIcon.textContent = theme === 'light' ? '☀️' : '🌙';
+  if (themeText) themeText.textContent = theme === 'light' ? 'Light' : 'Dark';
+}
+
+window.addEventListener('message', (e) => {
+  if (e.data && e.data.theme) updateThemeUI(e.data.theme);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem('site_theme') || document.documentElement.getAttribute('data-theme') || 'dark';
+  updateThemeUI(savedTheme);
+
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      updateThemeUI(next);
+      localStorage.setItem('site_theme', next);
+    });
+  }
   const form = document.getElementById('registrationForm');
   const fields = {
     fullName: document.getElementById('fullName'),

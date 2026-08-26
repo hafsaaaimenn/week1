@@ -119,9 +119,14 @@
             <span class="tag">A11y</span>
           </div>
         </div>
-        <button onclick="switchTab('task2')" class="btn-launch">
-          Launch Preview &rarr;
-        </button>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <a href="task2-navbar/index.html" target="_blank" class="btn-launch" style="text-decoration: none; flex: 1; text-align: center;">
+            Launch Standalone &rarr;
+          </a>
+          <button onclick="switchTab('task2')" class="btn-launch" style="background: transparent; color: var(--text-heading); border-color: var(--border-subtle); flex: 1;">
+            Live Preview &darr;
+          </button>
+        </div>
       </article>
 
       <!-- Task 3 Card -->
@@ -139,9 +144,14 @@
             <span class="tag">Modal UI</span>
           </div>
         </div>
-        <button onclick="switchTab('task3')" class="btn-launch">
-          Launch Preview &rarr;
-        </button>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <a href="task3-form-validation/index.html" target="_blank" class="btn-launch" style="text-decoration: none; flex: 1; text-align: center;">
+            Launch Standalone &rarr;
+          </a>
+          <button onclick="switchTab('task3')" class="btn-launch" style="background: transparent; color: var(--text-heading); border-color: var(--border-subtle); flex: 1;">
+            Live Preview &darr;
+          </button>
+        </div>
       </article>
 
       <!-- Task 4 Card -->
@@ -159,9 +169,14 @@
             <span class="tag">Grid Layout</span>
           </div>
         </div>
-        <button onclick="switchTab('task4')" class="btn-launch">
-          Launch Preview &rarr;
-        </button>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <a href="task4-ecommerce/index.html" target="_blank" class="btn-launch" style="text-decoration: none; flex: 1; text-align: center;">
+            Launch Standalone &rarr;
+          </a>
+          <button onclick="switchTab('task4')" class="btn-launch" style="background: transparent; color: var(--text-heading); border-color: var(--border-subtle); flex: 1;">
+            Live Preview &darr;
+          </button>
+        </div>
       </article>
 
       <!-- Task 5 Card -->
@@ -179,9 +194,14 @@
             <span class="tag">Interactive Playground</span>
           </div>
         </div>
-        <button onclick="switchTab('task5')" class="btn-launch">
-          Launch Preview &rarr;
-        </button>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <a href="task5-flexbox-grid/index.html" target="_blank" class="btn-launch" style="text-decoration: none; flex: 1; text-align: center;">
+            Launch Standalone &rarr;
+          </a>
+          <button onclick="switchTab('task5')" class="btn-launch" style="background: transparent; color: var(--text-heading); border-color: var(--border-subtle); flex: 1;">
+            Live Preview &darr;
+          </button>
+        </div>
       </article>
 
     </section>
@@ -220,7 +240,28 @@
       document.body.parentElement.setAttribute('data-theme', nextTheme);
       themeIcon.textContent = nextTheme === 'dark' ? '🌙' : '☀️';
       themeText.textContent = nextTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
+
+      // Send theme to iframe
+      const frame = document.getElementById('taskFrame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ theme: nextTheme }, '*');
+      }
     });
+
+    // Send initial theme to iframe on load
+    const initFrame = document.getElementById('taskFrame');
+    const sendInitialTheme = () => {
+      const currentTheme = document.body.parentElement.getAttribute('data-theme');
+      if (initFrame.contentWindow) {
+        initFrame.contentWindow.postMessage({ theme: currentTheme }, '*');
+      }
+    };
+    // If iframe already loaded (task2 is default), send immediately
+    if (initFrame.contentDocument && initFrame.contentDocument.readyState === 'complete') {
+      sendInitialTheme();
+    } else {
+      initFrame.onload = sendInitialTheme;
+    }
 
     const routes = {
       task2: 'task2-navbar/index.html',
@@ -236,8 +277,17 @@
 
       const frame = document.getElementById('taskFrame');
       const openBtn = document.getElementById('openNewTabBtn');
-      frame.src = routes[taskKey];
+      // Cache-bust to force reload even if same src
+      frame.src = routes[taskKey] + '?t=' + Date.now();
       openBtn.href = routes[taskKey];
+
+      // Send current theme to new iframe on load
+      frame.onload = () => {
+        const currentTheme = document.body.parentElement.getAttribute('data-theme');
+        if (frame.contentWindow) {
+          frame.contentWindow.postMessage({ theme: currentTheme }, '*');
+        }
+      };
 
       document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
     }

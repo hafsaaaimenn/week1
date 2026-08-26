@@ -38,17 +38,17 @@
             Features ▾
           </a>
           <ul class="dropdown-menu">
-            <li class="dropdown-item"><a href="#analytics">Real-time Analytics</a></li>
-            <li class="dropdown-item"><a href="#security">Zero-Trust Security</a></li>
-            <li class="dropdown-item"><a href="#cloud">Cloud Integration</a></li>
+            <li class="dropdown-item"><a href="#features">Responsive Design</a></li>
+            <li class="dropdown-item"><a href="#features">Theme Switching</a></li>
+            <li class="dropdown-item"><a href="#features">Scroll Observers</a></li>
           </ul>
         </li>
 
         <li class="nav-item">
-          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#pricing" class="nav-link">Patterns</a>
         </li>
         <li class="nav-item">
-          <a href="#docs" class="nav-link">Documentation</a>
+          <a href="#docs" class="nav-link">Notes</a>
         </li>
         <li class="nav-item">
           <a href="#contact" class="nav-link">Contact</a>
@@ -56,6 +56,9 @@
 
         <!-- Actions inside menu for mobile -->
         <div class="nav-actions">
+          <button id="themeToggleBtn" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.35rem;" aria-label="Toggle theme">
+            <span id="themeIcon">🌙</span> <span id="themeText">Theme</span>
+          </button>
           <button class="btn btn-secondary">Sign In</button>
           <button class="btn btn-primary">Get Started</button>
         </div>
@@ -73,34 +76,34 @@
     <section id="features" class="demo-section">
       <h2>Section 1: Core Features</h2>
       <p style="margin-top:1rem; color: var(--text-sub);">
-        Scroll down to observe the navbar transition with background backdrop-filter blur, border state elevation, and active link indicator.
+        Sticky header with scroll detection, dark/light theme toggle, mobile hamburger drawer, and IntersectionObserver-based active link highlighting.
       </p>
     </section>
 
     <section id="pricing" class="demo-section">
-      <h2>Section 2: Pricing Plans</h2>
+      <h2>Section 2: Navigation Patterns</h2>
       <p style="margin-top:1rem; color: var(--text-sub);">
-        Scalable tiers designed for modern enterprise web applications.
+        Dropdown menus on hover, ARIA accessibility attributes, auto-close on outside click, and smooth CSS transitions.
       </p>
     </section>
 
     <section id="docs" class="demo-section">
-      <h2>Section 3: Developer Documentation</h2>
+      <h2>Section 3: Implementation Notes</h2>
       <p style="margin-top:1rem; color: var(--text-sub);">
-        Complete REST and GraphQL API specs with sample SDKs.
+        Built with vanilla HTML, CSS, and JavaScript. No frameworks, no libraries — just clean DOM manipulation and CSS custom properties.
       </p>
     </section>
 
     <section id="contact" class="demo-section">
-      <h2>Section 4: Contact & Support</h2>
+      <h2>Section 4: Contact</h2>
       <p style="margin-top:1rem; color: var(--text-sub);">
-        Get in touch with our engineering team 24/7.
+        This navbar component is part of Week 1 of the MERN Full Stack internship. Check the hub for all tasks and assignments.
       </p>
     </section>
   </main>
 
   <script src="navbar.js"></script>
-<style>.hub-back{position:fixed;bottom:18px;right:18px;z-index:99999;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;text-decoration:none;color:#f3f4f6;background:#111318e6;border:1px solid #39414f;padding:.55rem 1rem;border-radius:999px;transition:border-color .2s}.hub-back:hover{border-color:#10b981}</style>
+<style>.hub-back{position:fixed;bottom:18px;right:18px;z-index:99999;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;text-decoration:none;color:#000;background:#fff;border:1px solid #333;padding:.55rem 1rem;border-radius:999px;transition:border-color .2s}.hub-back:hover{border-color:#888}</style>
 <a class="hub-back" href="../index.html">&#8592; Week 1 Hub</a>
 
 </body>

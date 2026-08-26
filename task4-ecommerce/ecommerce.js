@@ -1,4 +1,15 @@
 // Task 4: E-Commerce Landing Page Logic & Cart Engine
+function updateThemeUI(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const themeIcon = document.getElementById('themeIcon');
+  const themeText = document.getElementById('themeText');
+  if (themeIcon) themeIcon.textContent = theme === 'light' ? '☀️' : '🌙';
+  if (themeText) themeText.textContent = theme === 'light' ? 'Light' : 'Dark';
+}
+
+window.addEventListener('message', (e) => {
+  if (e.data && e.data.theme) updateThemeUI(e.data.theme);
+});
 const products = [
   { id: 1, name: 'CyberDeck Mechanical Keyboard', category: 'workstation', price: 189, rating: '★★★★★ 4.9', icon: '⌨️', tag: 'BESTSELLER' },
   { id: 2, name: 'AuraSound ANC Headphones', category: 'audio', price: 249, rating: '★★★★★ 4.8', icon: '🎧', tag: 'PREMIUM' },
@@ -13,6 +24,19 @@ const products = [
 let cart = [];
 
 document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem('site_theme') || document.documentElement.getAttribute('data-theme') || 'dark';
+  updateThemeUI(savedTheme);
+
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      updateThemeUI(next);
+      localStorage.setItem('site_theme', next);
+    });
+  }
+
   const productsGrid = document.getElementById('productsGrid');
   const searchInput = document.getElementById('searchInput');
   const catButtons = document.querySelectorAll('.cat-btn');

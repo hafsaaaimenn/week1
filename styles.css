@@ -52,13 +52,10 @@ body {
   min-height: 100vh;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: none;
 }
 [data-theme="light"] body {
-  background-image: 
-    radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 0);
+  background-image: none;
 }
 
 /* Header */
@@ -69,6 +66,9 @@ body {
   top: 0;
   z-index: 100;
   padding: 1.25rem 2rem;
+}
+[data-theme="light"] .hub-header {
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .hub-nav {
@@ -149,7 +149,7 @@ body {
   height: 7px;
   background: var(--signal-emerald);
   border-radius: 50%;
-  box-shadow: 0 0 8px var(--signal-emerald);
+  box-shadow: none;
 }
 
 .hero-title {

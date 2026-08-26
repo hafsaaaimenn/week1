@@ -16,12 +16,351 @@
 
   <!-- Embedded post data: lets the blog run even when opened via file:// -->
   <script src="posts.js"></script>
+  <script>
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.theme) document.documentElement.setAttribute('data-theme', e.data.theme);
+    });
+  </script>
 </head>
 <body>
 
   <div id="root"></div>
 
-  <script type="text/babel" src="app.jsx"></script>
+  <script type="text/babel">
+const { useState, useEffect, useMemo } = React;
+
+function renderInline(text, keyPrefix) {
+  const nodes = [];
+  const regex = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
+  let last = 0;
+  let match;
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    const token = match[0];
+    if (token.startsWith('**')) {
+      nodes.push(React.createElement('strong', { key: keyPrefix + '-' + nodes.length }, token.slice(2, -2)));
+    } else if (token.startsWith('`')) {
+      nodes.push(React.createElement('code', { key: keyPrefix + '-' + nodes.length, className: 'inline-code' }, token.slice(1, -1)));
+    } else {
+      nodes.push(React.createElement('em', { key: keyPrefix + '-' + nodes.length }, token.slice(1, -1)));
+    }
+    last = match.index + token.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+}
+
+function MarkdownBody({ text }) {
+  const out = [];
+  const segments = String(text).split(/```[^\n]*\n?([\s\S]*?)```/);
+
+  segments.forEach((seg, i) => {
+    if (i % 2 === 1) {
+      out.push(
+        React.createElement('pre', { key: 'code' + i, className: 'code-block' },
+          React.createElement('code', null, seg.replace(/\n$/, ''))
+        )
+      );
+      return;
+    }
+
+    let para = [];
+    let list = null;
+    let math = null;
+
+    const flushPara = () => {
+      if (para.length) {
+        out.push(React.createElement('p', { key: 'p' + out.length }, renderInline(para.join(' '), 'p' + out.length)));
+        para = [];
+      }
+    };
+    const flushList = () => {
+      if (list) {
+        const Tag = list.ordered ? 'ol' : 'ul';
+        out.push(
+          React.createElement(Tag, { key: 'list' + out.length, className: 'md-list' },
+            list.items.map((item, j) => (
+              React.createElement('li', { key: j }, renderInline(item, 'li' + j))
+            ))
+          )
+        );
+        list = null;
+      }
+    };
+    const flushMath = () => {
+      if (math) {
+        out.push(React.createElement('div', { key: 'math' + out.length, className: 'math-block' }, math.join('\n')));
+        math = null;
+      }
+    };
+    const flushAll = () => { flushPara(); flushList(); flushMath(); };
+
+    seg.split('\n').forEach(raw => {
+      const line = raw.trim();
+      if (math !== null) {
+        if (line.endsWith('$$')) {
+          math.push(line.slice(0, -2));
+          flushMath();
+        } else {
+          math.push(line);
+        }
+        return;
+      }
+      if (!line) { flushAll(); return; }
+
+      if (line.startsWith('$$')) {
+        flushAll();
+        const rest = line.slice(2);
+        if (rest.endsWith('$$') && rest.length >= 2) {
+          math = rest.length > 2 ? [rest.slice(0, -2)] : [];
+          flushMath();
+        } else {
+          math = [rest];
+        }
+        return;
+      }
+
+      if (/^#{1,6}\s/.test(line)) {
+        flushAll();
+        out.push(
+          React.createElement('h4', { key: 'h' + out.length, className: 'md-heading' },
+            renderInline(line.replace(/^#{1,6}\s*/, ''), 'h' + out.length)
+          )
+        );
+        return;
+      }
+
+      let bullet = /^[-*]\s+(.*)$/.exec(line);
+      if (bullet) {
+        flushPara();
+        if (!list || list.ordered) { flushList(); list = { ordered: false, items: [] }; }
+        list.items.push(bullet[1]);
+        return;
+      }
+
+      let numbered = /^\d+\.\s+(.*)$/.exec(line);
+      if (numbered) {
+        flushPara();
+        if (!list || !list.ordered) { flushList(); list = { ordered: true, items: [] }; }
+        list.items.push(numbered[1]);
+        return;
+      }
+
+      flushList();
+      para.push(line);
+    });
+
+    flushAll();
+  });
+
+  return React.createElement(React.Fragment, null, out);
+}
+
+function App() {
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('site_theme') || document.documentElement.getAttribute('data-theme') || 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('site_theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const handler = (e) => {
+      if (e.data && e.data.theme) setTheme(e.data.theme);
+    };
+    window.addEventListener('message', handler);
+    return () => window.removeEventListener('message', handler);
+  }, []);
+
+  const [posts, setPosts] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [activePost, setActivePost] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [bookmarks, setBookmarks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('blog_bookmarks') || '[]');
+    } catch (e) {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    if (Array.isArray(window.BLOG_POSTS)) {
+      setPosts(window.BLOG_POSTS);
+      setIsLoading(false);
+      return;
+    }
+    fetch('posts.json')
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(data => setPosts(data))
+      .catch(err => {
+        console.error('Error loading posts:', err);
+        setLoadError(true);
+      })
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  const toggleBookmark = (id, e) => {
+    e.stopPropagation();
+    let updated;
+    if (bookmarks.includes(id)) {
+      updated = bookmarks.filter(bId => bId !== id);
+    } else {
+      updated = [...bookmarks, id];
+    }
+    setBookmarks(updated);
+    localStorage.setItem('blog_bookmarks', JSON.stringify(updated));
+  };
+
+  const categories = useMemo(() => {
+    const cats = ['All', ...new Set(posts.map(p => p.category))];
+    if (bookmarks.length > 0) cats.push('Saved Articles');
+    return cats;
+  }, [posts, bookmarks]);
+
+  const filteredPosts = useMemo(() => {
+    return posts.filter(post => {
+      const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            post.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+
+      let matchesCategory = true;
+      if (selectedCategory === 'Saved Articles') {
+        matchesCategory = bookmarks.includes(post.id);
+      } else if (selectedCategory !== 'All') {
+        matchesCategory = post.category === selectedCategory;
+      }
+
+      return matchesSearch && matchesCategory;
+    });
+  }, [posts, searchQuery, selectedCategory, bookmarks]);
+
+  return (
+    React.createElement('div', null,
+      React.createElement('header', { className: 'blog-header' },
+        React.createElement('div', { className: 'blog-nav' },
+          React.createElement('a', { href: '#', className: 'blog-brand' },
+            React.createElement('span', { className: 'brand-dot' }),
+            React.createElement('span', null, 'Technical Insights')
+          ),
+          React.createElement('div', { style: { display: 'flex', gap: '0.75rem', alignItems: 'center' } },
+            React.createElement('button', {
+              onClick: () => setTheme(prev => prev === 'dark' ? 'light' : 'dark'),
+              style: {
+                background: 'var(--bg-surface)',
+                border: '1px solid var(--border-subtle)',
+                color: 'var(--text-heading)',
+                padding: '0.35rem 0.75rem',
+                borderRadius: '4px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.78rem',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem'
+              },
+              'aria-label': 'Toggle theme'
+            }, theme === 'light' ? '☀️ Light' : '🌙 Dark'),
+            React.createElement('span', { className: 'header-tag' }, 'WEEK 1 MINI PROJECT \u2014 REACT')
+          )
+        )
+      ),
+      React.createElement('main', { className: 'blog-container' },
+        React.createElement('section', { className: 'blog-hero' },
+          React.createElement('h1', { className: 'blog-hero-title' }, 'Engineering Essays & Architectural Notes'),
+          React.createElement('p', { className: 'blog-hero-desc' }, 'A curated collection of technical writings on distributed systems, P2P mesh protocols, cryptography, and modern React state architecture.')
+        ),
+        React.createElement('div', { className: 'controls-bar' },
+          React.createElement('div', { className: 'search-box' },
+            React.createElement('span', { className: 'search-icon' }, '\uD83D\uDD0D'),
+            React.createElement('input', {
+              type: 'text', className: 'search-input',
+              placeholder: 'Search essays by keyword, tag, or topic...',
+              value: searchQuery,
+              onChange: e => setSearchQuery(e.target.value)
+            })
+          ),
+          React.createElement('div', { className: 'category-pills' },
+            categories.map(cat => (
+              React.createElement('button', {
+                key: cat,
+                className: 'pill-btn' + (selectedCategory === cat ? ' active' : ''),
+                onClick: () => setSelectedCategory(cat)
+              }, cat, ' ', cat === 'Saved Articles' ? '(' + bookmarks.length + ')' : '')
+            ))
+          )
+        ),
+        React.createElement('div', { className: 'posts-grid' },
+          isLoading ? (
+            React.createElement('div', { style: { gridColumn: '1 / -1', textAlign: 'center', color: 'var(--text-muted)', padding: '5rem 0', fontFamily: 'var(--font-mono)' } }, 'Loading essays...')
+          ) : loadError ? (
+            React.createElement('div', { style: { gridColumn: '1 / -1', textAlign: 'center', color: 'var(--text-muted)', padding: '5rem 0', fontFamily: 'var(--font-mono)' } }, 'Could not load posts. Check that posts.js and posts.json are next to index.html, then reload.')
+          ) : filteredPosts.length === 0 ? (
+            React.createElement('div', { style: { gridColumn: '1 / -1', textAlign: 'center', color: 'var(--text-muted)', padding: '5rem 0', fontFamily: 'var(--font-mono)' } }, 'No essays match your current filter query.')
+          ) : (
+            filteredPosts.map(post => (
+              React.createElement('article', { key: post.id, className: 'post-card', onClick: () => setActivePost(post) },
+                React.createElement('div', null,
+                  React.createElement('div', { className: 'post-header-row' },
+                    React.createElement('div', { className: 'post-meta-left' },
+                      React.createElement('span', { className: 'post-icon' }, post.icon),
+                      React.createElement('span', { className: 'post-cat' }, post.category)
+                    ),
+                    React.createElement('button', {
+                      className: 'bookmark-btn',
+                      onClick: e => toggleBookmark(post.id, e),
+                      title: 'Save Article'
+                    }, bookmarks.includes(post.id) ? '\uD83D\uDD16' : '\uD83D\uDCD1')
+                  ),
+                  React.createElement('h2', { className: 'post-title' }, post.title),
+                  React.createElement('p', { className: 'post-excerpt' }, post.excerpt),
+                  React.createElement('div', { className: 'post-tags' },
+                    post.tags.map(tag => (
+                      React.createElement('span', { key: tag, className: 'tag-item' }, '#' + tag)
+                    ))
+                  )
+                ),
+                React.createElement('div', { className: 'post-footer' },
+                  React.createElement('span', null, 'By ' + post.author + ' \u2022 ' + post.date),
+                  React.createElement('span', null, post.readTime)
+                )
+              )
+            ))
+          )
+        )
+      ),
+      React.createElement('div', {
+        className: 'reader-modal-overlay' + (activePost ? ' open' : ''),
+        onClick: () => setActivePost(null)
+      }),
+      React.createElement('aside', { className: 'reader-drawer' + (activePost ? ' open' : '') },
+        activePost && (
+          React.createElement('div', null,
+            React.createElement('button', { className: 'reader-close', onClick: () => setActivePost(null) }, '\u00D7'),
+            React.createElement('div', { className: 'reader-content' },
+              React.createElement('span', { className: 'post-cat' }, activePost.icon, ' ', activePost.category),
+              React.createElement('h2', { className: 'reader-title' }, activePost.title),
+              React.createElement('div', { className: 'reader-meta' }, activePost.author, ' \u2022 Published ', activePost.date, ' \u2022 ', activePost.readTime),
+              React.createElement('div', { className: 'reader-text' },
+                React.createElement(MarkdownBody, { text: activePost.content })
+              )
+            )
+          )
+        )
+      )
+    )
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
 <style>.hub-back{position:fixed;bottom:18px;right:18px;z-index:99999;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;text-decoration:none;color:#f3f4f6;background:#111318e6;border:1px solid #39414f;padding:.55rem 1rem;border-radius:999px;transition:border-color .2s}.hub-back:hover{border-color:#10b981}</style>
 <a class="hub-back" href="../index.html">&#8592; Week 1 Hub</a>
 

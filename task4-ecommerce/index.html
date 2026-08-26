@@ -15,7 +15,7 @@
   <header class="shop-header">
     <nav class="shop-nav">
       <a href="#" class="shop-brand">
-        AURA<span class="brand-glow">TECH</span>
+        AURATECH
       </a>
 
       <!-- Search Bar -->
@@ -24,24 +24,25 @@
         <input type="text" id="searchInput" class="search-input" placeholder="Search workstation gear, audio, wearables...">
       </div>
 
-      <!-- Cart Button -->
-      <button class="cart-btn" id="cartBtn">
-        🛒 Cart <span class="cart-badge" id="cartCountBadge">0</span>
-      </button>
+      <!-- Actions -->
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <button class="cart-btn" id="themeToggleBtn" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span> <span id="themeText">Theme</span>
+        </button>
+        <!-- Cart Button -->
+        <button class="cart-btn" id="cartBtn">
+          🛒 Cart <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
     </nav>
   </header>
 
   <!-- Hero Section -->
   <section class="hero-banner">
-    <div>
-      <div class="hero-tag">// NEXT-GEN GEAR 2026</div>
-      <h1 class="hero-title">Engineered for Technical Excellence.</h1>
-      <p class="hero-desc">Discover precision-crafted workstation peripherals, high-fidelity audio, and wireless productivity gear.</p>
-      <a href="#products" class="btn-shop">Explore Collection &rarr;</a>
-    </div>
-    <div class="hero-img-box">
-      <div class="hero-img-placeholder">⚡</div>
-    </div>
+    <div class="hero-tag">// NEXT-GEN GEAR 2026</div>
+    <h1 class="hero-title">Engineered for<br>Technical Excellence</h1>
+    <p class="hero-desc">Precision-crafted workstation peripherals, high-fidelity audio,<br>and wireless productivity gear.</p>
+    <a href="#products" class="btn-shop">Explore Collection &rarr;</a>
   </section>
 
   <!-- Category Pills -->
@@ -75,7 +76,7 @@
   </aside>
 
   <script src="ecommerce.js"></script>
-<style>.hub-back{position:fixed;bottom:18px;right:18px;z-index:99999;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;text-decoration:none;color:#f3f4f6;background:#111318e6;border:1px solid #39414f;padding:.55rem 1rem;border-radius:999px;transition:border-color .2s}.hub-back:hover{border-color:#10b981}</style>
+<style>.hub-back{position:fixed;bottom:18px;right:18px;z-index:99999;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;text-decoration:none;color:#000;background:#fff;border:1px solid #333;padding:.55rem 1rem;border-radius:999px;transition:border-color .2s}.hub-back:hover{border-color:#888}</style>
 <a class="hub-back" href="../index.html">&#8592; Week 1 Hub</a>
 
 </body>
