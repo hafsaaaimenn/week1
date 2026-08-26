@@ -138,3 +138,50 @@
 
 .footer-links { display: flex; gap: 1rem; }
 .footer-link, .back-top-link { color: #4fa6ed; text-decoration: none; font-family: 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, 'Courier New', monospace; }
+
+/* ===== Light Mode ===== */
+[data-theme="light"] .react-header {
+  background-color: #ffffff;
+  border-bottom-color: #d0d7de;
+  color: #1f2328;
+}
+
+[data-theme="light"] .header-brand { color: #0969da; }
+[data-theme="light"] .header-nav-link { color: #57606a; }
+[data-theme="light"] .header-nav-link:hover { color: #1f2328; }
+
+[data-theme="light"] .btn-primary { background: #0969da; color: #ffffff; border-color: #0969da; }
+[data-theme="light"] .btn-secondary { background: #f6f8fa; color: #1f2328; border-color: #d0d7de; }
+[data-theme="light"] .btn-outline { background: transparent; color: #1f2328; border-color: #d0d7de; }
+
+[data-theme="light"] .react-card {
+  background: #ffffff;
+  border-color: #d0d7de;
+}
+[data-theme="light"] .react-card:hover { border-color: #0969da; }
+
+[data-theme="light"] .card-category-badge { color: #0969da; background: rgba(9, 105, 218, 0.08); }
+[data-theme="light"] .card-title { color: #1f2328; }
+[data-theme="light"] .card-subtitle { color: #57606a; }
+[data-theme="light"] .card-description { color: #57606a; }
+
+[data-theme="light"] .react-form {
+  background: #ffffff;
+  border-color: #d0d7de;
+}
+[data-theme="light"] .form-title { color: #1f2328; }
+[data-theme="light"] .form-label { color: #57606a; }
+[data-theme="light"] .form-input {
+  background: #f6f8fa;
+  border-color: #d0d7de;
+  color: #1f2328;
+}
+[data-theme="light"] .form-input:focus { border-color: #0969da; }
+[data-theme="light"] .form-success-msg { color: #1a7f37; border-color: #1a7f37; background: rgba(26, 127, 55, 0.08); }
+
+[data-theme="light"] .react-footer {
+  background: #ffffff;
+  border-top-color: #d0d7de;
+  color: #57606a;
+}
+[data-theme="light"] .footer-link, [data-theme="light"] .back-top-link { color: #0969da; }

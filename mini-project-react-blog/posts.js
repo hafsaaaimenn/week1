@@ -15,7 +15,7 @@ window.BLOG_POSTS = [
     "author": "Hafsa Aimen",
     "date": "Aug 20, 2026",
     "readTime": "6 min read",
-    "icon": "⚡"
+    "icon": "systems"
   },
   {
     "id": 2,
@@ -32,7 +32,7 @@ window.BLOG_POSTS = [
     "author": "Hafsa Aimen",
     "date": "Aug 18, 2026",
     "readTime": "4 min read",
-    "icon": "⚛️"
+    "icon": "webdev"
   },
   {
     "id": 3,
@@ -49,7 +49,7 @@ window.BLOG_POSTS = [
     "author": "Hafsa Aimen",
     "date": "Aug 15, 2026",
     "readTime": "5 min read",
-    "icon": "🌊"
+    "icon": "iot"
   },
   {
     "id": 4,
@@ -66,7 +66,7 @@ window.BLOG_POSTS = [
     "author": "Hafsa Aimen",
     "date": "Aug 10, 2026",
     "readTime": "3 min read",
-    "icon": "🎨"
+    "icon": "webdev"
   },
   {
     "id": 5,
@@ -83,6 +83,6 @@ window.BLOG_POSTS = [
     "author": "Hafsa Aimen",
     "date": "Aug 05, 2026",
     "readTime": "5 min read",
-    "icon": "🚑"
+    "icon": "systems"
   }
 ];

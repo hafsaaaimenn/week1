@@ -1,5 +1,11 @@
 const { useState, useEffect, useMemo } = React;
 
+const CATEGORY_ICONS = {
+  systems: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>',
+  webdev: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>',
+  iot: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>'
+};
+
 function renderInline(text, keyPrefix) {
   const nodes = [];
   const regex = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
@@ -221,7 +227,7 @@ function App() {
         {/* Search & Filter Controls */}
         <div className="controls-bar">
           <div className="search-box">
-            <span className="search-icon">🔍</span>
+            <span className="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
             <input
               type="text"
               className="search-input"
@@ -264,7 +270,7 @@ function App() {
                 <div>
                   <div className="post-header-row">
                     <div className="post-meta-left">
-                      <span className="post-icon">{post.icon}</span>
+                      <span className="post-icon" dangerouslySetInnerHTML={{__html: CATEGORY_ICONS[post.icon] || ''}}></span>
                       <span className="post-cat">{post.category}</span>
                     </div>
                     <button
@@ -272,7 +278,10 @@ function App() {
                       onClick={e => toggleBookmark(post.id, e)}
                       title="Save Article"
                     >
-                      {bookmarks.includes(post.id) ? '🔖' : '📑'}
+                      {bookmarks.includes(post.id)
+                        ? <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                        : <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                      }
                     </button>
                   </div>
 
@@ -306,7 +315,7 @@ function App() {
           <div>
             <button className="reader-close" onClick={() => setActivePost(null)}>&times;</button>
             <div className="reader-content">
-              <span className="post-cat">{activePost.icon} {activePost.category}</span>
+              <span className="post-cat"><span dangerouslySetInnerHTML={{__html: CATEGORY_ICONS[activePost.icon] || ''}}></span> {activePost.category}</span>
               <h2 className="reader-title">{activePost.title}</h2>
               <div className="reader-meta">
                 {activePost.author} • Published {activePost.date} • {activePost.readTime}

@@ -153,6 +153,12 @@ function MarkdownBody({ text }) {
   return React.createElement(React.Fragment, null, out);
 }
 
+const CATEGORY_ICONS = {
+  systems: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>',
+  webdev: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>',
+  iot: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>'
+};
+
 function App() {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('site_theme') || document.documentElement.getAttribute('data-theme') || 'dark';
@@ -264,7 +270,7 @@ function App() {
                 gap: '0.35rem'
               },
               'aria-label': 'Toggle theme'
-            }, theme === 'light' ? '☀️ Light' : '🌙 Dark'),
+            }, theme === 'light' ? React.createElement('span', {dangerouslySetInnerHTML: {__html: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg> Light'}}) : React.createElement('span', {dangerouslySetInnerHTML: {__html: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg> Dark'}})),
             React.createElement('span', { className: 'header-tag' }, 'WEEK 1 MINI PROJECT \u2014 REACT')
           )
         )
@@ -276,7 +282,7 @@ function App() {
         ),
         React.createElement('div', { className: 'controls-bar' },
           React.createElement('div', { className: 'search-box' },
-            React.createElement('span', { className: 'search-icon' }, '\uD83D\uDD0D'),
+            React.createElement('span', { className: 'search-icon', dangerouslySetInnerHTML: {__html: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'}}),
             React.createElement('input', {
               type: 'text', className: 'search-input',
               placeholder: 'Search essays by keyword, tag, or topic...',
@@ -307,14 +313,14 @@ function App() {
                 React.createElement('div', null,
                   React.createElement('div', { className: 'post-header-row' },
                     React.createElement('div', { className: 'post-meta-left' },
-                      React.createElement('span', { className: 'post-icon' }, post.icon),
+                      React.createElement('span', { className: 'post-icon', dangerouslySetInnerHTML: {__html: CATEGORY_ICONS[post.icon] || ''}}),
                       React.createElement('span', { className: 'post-cat' }, post.category)
                     ),
                     React.createElement('button', {
                       className: 'bookmark-btn',
                       onClick: e => toggleBookmark(post.id, e),
                       title: 'Save Article'
-                    }, bookmarks.includes(post.id) ? '\uD83D\uDD16' : '\uD83D\uDCD1')
+                    }, bookmarks.includes(post.id) ? React.createElement('span', {dangerouslySetInnerHTML: {__html: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>'}}) : React.createElement('span', {dangerouslySetInnerHTML: {__html: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>'}}))
                   ),
                   React.createElement('h2', { className: 'post-title' }, post.title),
                   React.createElement('p', { className: 'post-excerpt' }, post.excerpt),
@@ -342,7 +348,7 @@ function App() {
           React.createElement('div', null,
             React.createElement('button', { className: 'reader-close', onClick: () => setActivePost(null) }, '\u00D7'),
             React.createElement('div', { className: 'reader-content' },
-              React.createElement('span', { className: 'post-cat' }, activePost.icon, ' ', activePost.category),
+              React.createElement('span', { className: 'post-cat' }, React.createElement('span', {dangerouslySetInnerHTML: {__html: CATEGORY_ICONS[activePost.icon] || ''}}), ' ', activePost.category),
               React.createElement('h2', { className: 'reader-title' }, activePost.title),
               React.createElement('div', { className: 'reader-meta' }, activePost.author, ' \u2022 Published ', activePost.date, ' \u2022 ', activePost.readTime),
               React.createElement('div', { className: 'reader-text' },
