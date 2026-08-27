@@ -65,6 +65,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -73,6 +75,8 @@ body {
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Skip to Content Link (Accessibility) */
@@ -666,7 +670,7 @@ body {
   gap: 0.4rem;
 }
 
-.widget-controls { display: flex; gap: 0.5rem; }
+.widget-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
 .p2p-canvas-container {
   width: 100%;
