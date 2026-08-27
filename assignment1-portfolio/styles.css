@@ -29,24 +29,30 @@
 }
 
 [data-theme="light"] {
-  --bg-main: #f6f8fa;
+  --bg-main: #f4f6f9;
   --bg-card: #ffffff;
-  --bg-card-hover: #f3f4f6;
-  --bg-panel: #eaeef2;
-  --bg-subtle: #f0f3f6;
+  --bg-card-hover: #f8fafc;
+  --bg-panel: #eef1f5;
+  --bg-subtle: #f1f3f7;
 
-  --border-subtle: #d0d7de;
-  --border-strong: #afb8c1;
+  --border-subtle: #d7dce4;
+  --border-strong: #a9b3c1;
   --border-highlight: #0969da;
 
   --text-main: #1f2328;
   --text-muted: #57606a;
-  --text-dim: #8c959f;
+  --text-dim: #7c8a9d;
 
   --accent-primary: #0969da;
   --accent-emerald: #1a7f37;
   --accent-amber: #9a6700;
   --accent-rose: #cf222e;
+
+  --card-shadow: 0 1px 3px rgba(16, 24, 40, 0.05), 0 4px 14px rgba(16, 24, 40, 0.03);
+}
+
+[data-theme="dark"] {
+  --card-shadow: none;
 }
 
 /* Base Reset */
@@ -483,6 +489,21 @@ body {
 /* General Section Layouts */
 .section-padding { padding: 4rem 0; }
 .section-border { border-bottom: 1px solid var(--border-subtle); }
+[data-theme="light"] .section-border {
+  border-bottom: none;
+  position: relative;
+}
+[data-theme="light"] .section-border::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: min(70%, 900px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  opacity: 0.45;
+}
 .bg-subtle { background-color: var(--bg-subtle); }
 
 .section-header { margin-bottom: 2.5rem; }
@@ -1507,6 +1528,41 @@ body {
   .badge { font-size: 0.6rem; }
   .project-card { padding: 1.25rem; }
   .contact-box { padding: 1.25rem; }
+}
+
+/* ===== Light Mode Depth ===== */
+[data-theme="light"] .about-primary-card,
+[data-theme="light"] .about-secondary-card,
+[data-theme="light"] .card-stats,
+[data-theme="light"] .card-bio,
+[data-theme="light"] .project-card,
+[data-theme="light"] .experience-item,
+[data-theme="light"] .timeline-item,
+[data-theme="light"] .edu-card,
+[data-theme="light"] .award-card,
+[data-theme="light"] .contact-card,
+[data-theme="light"] .faq-item,
+[data-theme="light"] .about-card,
+[data-theme="light"] .skill-card,
+[data-theme="light"] .rhi-metrics-panel,
+[data-theme="light"] .skill-list,
+[data-theme="light"] .section-box,
+[data-theme="light"] .hero-stats-box {
+  box-shadow: var(--card-shadow);
+}
+[data-theme="light"] .project-card:hover,
+[data-theme="light"] .timeline-item:hover,
+[data-theme="light"] .about-primary-card:hover {
+  box-shadow: 0 2px 5px rgba(16, 24, 40, 0.07), 0 8px 24px rgba(16, 24, 40, 0.05);
+}
+
+[data-theme="light"] .site-header {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: #e3e7ee;
+  box-shadow: 0 1px 0 rgba(16, 24, 40, 0.04);
+}
+[data-theme="light"] .site-footer {
+  border-top-color: #e3e7ee;
 }
 
 
